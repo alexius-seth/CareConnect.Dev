@@ -30,7 +30,7 @@ export function Header({ onToggleSidebar }: HeaderProps) {
   const activeTabTitle = activeNav ? activeNav.label : 'Nurse Call';
 
   return (
-    <header className="flex min-h-16 shrink-0 items-center justify-between gap-2 bg-[#F4F7F9] px-3 py-2 sm:px-4">
+    <header className="flex mb-4 min-h-16 shrink-0 items-center justify-between gap-2 bg-[#FFFFFF] px-3 py-2 sm:px-4">
       {/* Left: Menu Button tight beside Active Tab + Date/Day/Time */}
       <div className="flex min-w-0 items-start gap-1.5 sm:gap-2">
         <button
