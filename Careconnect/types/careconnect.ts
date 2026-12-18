@@ -100,6 +100,7 @@ export interface CallDetailRecord {
   wait: string;
   talk: string;
   disposition: string;
+}
 // Add to types/careconnect.ts
 export type DirectoryTab =
   | 'staff'
@@ -140,6 +141,8 @@ export interface ExternalContactItem {
   number: string;
   mobile: string;
   tags: string;
+}
+
 export type PagingZone =
   | 'Entire Hospital'
   | 'Emergency Room'
@@ -156,6 +159,8 @@ export interface RecentPageItem {
   zoneBadgeVariant: 'neutral' | 'alert';
   message: string;
   meta: string;
+}
+
 export type InboxChannel = 'SMS' | 'Message';
 export type InboxStatus = 'Open' | 'Pending' | 'Resolved';
 
@@ -176,6 +181,7 @@ export interface InboxThread {
   lastMessage: string;
   lastTimestamp: string;
   messages: InboxMessage[];
+}
 
 export type CallbackStatus = 'Open' | 'Completed' | 'Dismissed';
 
@@ -189,6 +195,8 @@ export interface CallbackItem {
   assignedTo: string;
   status: CallbackStatus;
   resolutionNote?: string;
+}
+
 export interface ContactCenterQueue {
   id: string;
   name: string;
@@ -217,6 +225,8 @@ export interface IvrMenuOption {
   key: string;
   label: string;
   destination: string;
+}
+
 export type WardName =
   | 'Intensive Care Unit'
   | 'Medical Ward'
@@ -246,6 +256,8 @@ export interface WardRoom {
   assignedNurse: string;
   bedAStatus: BedAlertStatus;
   bedBStatus: BedAlertStatus;
+}
+
 // Add to types/careconnect.ts
 export type PresenceStatus =
   | 'Available'
@@ -278,4 +290,17 @@ export interface LiveInternalCall {
   to: string;
   detail: string;
   elapsedSeconds: number;
+}
+
+export type RecordingPeriod = '7 days' | '14 days' | '30 days' | 'All';
+
+export interface CallRecordingItem {
+  id: string;
+  when: string;
+  call: string;
+  type: 'Call' | 'Conference' | 'Callback';
+  length: string;
+  durationSeconds: number;
+  by: string;
+  daysAgo: number;
 }
