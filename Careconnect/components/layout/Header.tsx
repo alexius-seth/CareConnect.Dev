@@ -27,6 +27,7 @@ export function Header({ onToggleSidebar }: HeaderProps) {
   const activeNav = NAV_ITEMS.find(
     (item) => pathname === item.href || pathname.startsWith(`${item.href}/`)
   );
+  const activeTabTitle = activeNav ? activeNav.label : 'Callabacks';
   const activeTabTitle = activeNav ? activeNav.label : 'Contact Center';
   const activeTabTitle = activeNav ? activeNav.label : 'Operator Panel';
 
