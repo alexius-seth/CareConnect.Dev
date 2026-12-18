@@ -14,7 +14,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Callbacks', href: '/dashboard/callbacks', icon: 'PhoneForwarded' },
   { label: 'Omnichannel Inbox', href: '/dashboard/omnichannel-inbox', icon: 'MessageSquareText' },
   { label: 'On-Call Roster', href: '/dashboard/on-call-roster', icon: 'CalendarCheck' },
-  { label: 'Messaging', href: '/dashboard/messaging', icon: 'Send', badge: 4 },
+  { label: 'Secure Messaging', href: '/dashboard/secure-messaging', icon: 'Send', badge: 4 },
   { label: 'Voicemail', href: '/dashboard/voicemail', icon: 'Voicemail' },
   { label: 'Overhead Paging', href: '/dashboard/overhead-paging', icon: 'Megaphone' },
   { label: 'Directory', href: '/dashboard/directory', icon: 'BookUser' },
