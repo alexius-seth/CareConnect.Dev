@@ -27,7 +27,7 @@ export function Header({ onToggleSidebar }: HeaderProps) {
   const activeNav = NAV_ITEMS.find(
     (item) => pathname === item.href || pathname.startsWith(`${item.href}/`)
   );
-  const activeTabTitle = activeNav ? activeNav.label : 'Nurse Call';
+  const activeTabTitle = activeNav ? activeNav.label : 'Operator Panel';
 
   return (
     <header className="flex mb-4 min-h-16 shrink-0 items-center justify-between gap-2 bg-[#FFFFFF] px-3 py-2 sm:px-4">
