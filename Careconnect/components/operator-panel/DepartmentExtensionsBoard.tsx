@@ -1,0 +1,146 @@
+// components/operator-panel/DepartmentExtensionsBoard.tsx
+'use client';
+
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight, Phone } from 'lucide-react';
+import { OperatorDepartmentGroup, PresenceStatus } from '@/types/careconnect';
+
+interface DepartmentExtensionsBoardProps {
+  groups: OperatorDepartmentGroup[];
+  onDialExtension: (targetLabel: string, ext: string) => void;
+}
+
+function getStatusDot(status: PresenceStatus) {
+  switch (status) {
+    case 'Available':
+      return 'bg-green-600';
+    case 'On a call':
+      return 'bg-[#1E3A5F]';
+    case 'Busy':
+      return 'bg-red-600';
+    case 'DND':
+      return 'bg-red-950';
+    case 'Away':
+      return 'bg-amber-600';
+    case 'Break':
+      return 'bg-purple-700';
+    default:
+      return 'bg-slate-400';
+  }
+}
+
+export function DepartmentExtensionsBoard({
+  groups,
+  onDialExtension,
+}: DepartmentExtensionsBoardProps) {
+  const [offsets, setOffsets] = useState<Record<string, number>>({});
+
+  const handleShift = (deptId: string, delta: number, total: number) => {
+    const visibleCount = 3;
+    const maxOffset = Math.max(0, total - visibleCount);
+    setOffsets((prev) => {
+      const current = prev[deptId] ?? 0;
+      const next = Math.min(maxOffset, Math.max(0, current + delta));
+      return { ...prev, [deptId]: next };
+    });
+  };
+
+  return (
+    <section className="card-scroll flex-1 space-y-4 overflow-y-auto rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+      {groups.length === 0 ? (
+        <div className="flex h-64 items-center justify-center text-xs font-medium text-slate-500">
+          No matching extensions or departments found.
+        </div>
+      ) : (
+        groups.map((group) => {
+          const offset = offsets[group.id] ?? 0;
+          const visibleCards = group.extensions.slice(offset, offset + 3);
+          const canPrev = offset > 0;
+          const canNext = offset + 3 < group.extensions.length;
+
+          return (
+            <div key={group.id} className="space-y-2.5">
+              {/* Department Header Row */}
+              <div className="flex items-center justify-between gap-2">
+                <div className="leading-tight">
+                  <h2 className="text-sm font-bold text-[#1E3A5F] sm:text-base">
+                    {group.department}
+                  </h2>
+                  <p className="text-[11px] font-medium text-slate-400">
+                    {group.floor}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onDialExtension(
+                      `${group.department} Ring Group`,
+                      group.ringGroupExt
+                    )
+                  }
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#9EE0B8] px-3 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-[#8AD6A8]"
+                >
+                  <Phone className="h-3.5 w-3.5" />
+                  <span>Ring group {group.ringGroupExt}</span>
+                </button>
+              </div>
+
+              {/* Extension Cards Row with Left/Right Carousel Chevrons */}
+              <div className="relative flex items-center">
+                <button
+                  type="button"
+                  onClick={() => handleShift(group.id, -1, group.extensions.length)}
+                  disabled={!canPrev}
+                  aria-label={`Previous ${group.department} extensions`}
+                  className="z-10 -ml-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700 shadow-2xs transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+
+                <div className="grid flex-1 grid-cols-1 gap-2.5 px-1.5 sm:grid-cols-3">
+                  {visibleCards.map((person) => (
+                    <button
+                      key={`${group.id}-${person.id}`}
+                      type="button"
+                      onClick={() => onDialExtension(person.name, person.ext)}
+                      className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white px-3 py-2.5 text-left transition hover:border-[#4682B4]/50 hover:bg-slate-50/70"
+                    >
+                      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-200/80 text-xs font-bold text-slate-500">
+                        <span
+                          aria-hidden="true"
+                          className={`absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full ring-2 ring-white ${getStatusDot(
+                            person.status
+                          )}`}
+                        />
+                      </div>
+
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-bold text-[#1E3A5F]">
+                          {person.name}
+                        </p>
+                        <p className="mt-0.5 truncate text-[10px] font-medium text-slate-400 tabular-nums">
+                          {person.ext} · {person.status}
+                        </p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleShift(group.id, 1, group.extensions.length)}
+                  disabled={!canNext}
+                  aria-label={`Next ${group.department} extensions`}
+                  className="z-10 -mr-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700 shadow-2xs transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          );
+        })
+      )}
+    </section>
+  );
+}
