@@ -80,4 +80,65 @@ export interface IvrMenuOption {
   key: string;
   label: string;
   destination: string;
+export type WardName =
+  | 'Intensive Care Unit'
+  | 'Medical Ward'
+  | 'Pediatrics Ward'
+  | 'Surgical Ward';
+
+export type BedAlertStatus = 'Normal' | 'High' | 'Critical' | 'EnRoute';
+
+export interface NurseCallRequest {
+  id: string;
+  room: string;
+  bed: 'A' | 'B';
+  ward: WardName;
+  reason: string;
+  assignedNurse: string;
+  badgeText?: string;
+  badgeVariant?: 'escalated' | 'enroute';
+  elapsedSeconds: number;
+  status: 'Open' | 'Accepted';
+}
+
+export interface WardRoom {
+  id: string;
+  roomNumber: string;
+  bedsLabel: string;
+  ward: WardName;
+  assignedNurse: string;
+  bedAStatus: BedAlertStatus;
+  bedBStatus: BedAlertStatus;
+// Add to types/careconnect.ts
+export type PresenceStatus =
+  | 'Available'
+  | 'On a call'
+  | 'Busy'
+  | 'DND'
+  | 'Away'
+  | 'Break'
+  | 'Offline';
+
+export interface OperatorExtension {
+  id: string;
+  name: string;
+  ext: string;
+  role: string;
+  status: PresenceStatus;
+}
+
+export interface OperatorDepartmentGroup {
+  id: string;
+  department: string;
+  floor: string;
+  ringGroupExt: string;
+  extensions: OperatorExtension[];
+}
+
+export interface LiveInternalCall {
+  id: string;
+  from: string;
+  to: string;
+  detail: string;
+  elapsedSeconds: number;
 }
