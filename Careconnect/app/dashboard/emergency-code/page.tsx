@@ -15,14 +15,12 @@ import {
 } from '@/types/emergency';
 
 export default function EmergencyCodesPage() {
-  const [activeCodes, setActiveCodes] = useState<ActiveEmergencyCode[]>(() =>
-    getInitialActiveCodes()
-  );
+  const [activeCodes, setActiveCodes] = useState<ActiveEmergencyCode[]>([]);
   const [history, setHistory] =
     useState<EmergencyCodeHistoryItem[]>(INITIAL_HISTORY);
 
   useEffect(() => {
-    setActiveCodes(getInitialActiveCodes());
+    setActiveCodes(getInitialActiveCodes(Date.now()));
   }, []);
 
   const handleCallCode = (

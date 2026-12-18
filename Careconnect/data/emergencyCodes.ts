@@ -120,8 +120,7 @@ export const EMERGENCY_CODE_MAP: Record<
   {} as Record<EmergencyCodeKey, EmergencyCodeDefinition>
 );
 
-export function getInitialActiveCodes(): ActiveEmergencyCode[] {
-  const now = Date.now();
+export function getInitialActiveCodes(now: number): ActiveEmergencyCode[] {
   return [
     {
       id: 'act-1',
