@@ -16,7 +16,7 @@ export default function DashboardLayout({
     <div className="flex h-dvh w-full overflow-hidden bg-[#F4F7F9]">
       <Sidebar
         isOpen={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
+        onClose={() => setSidebarOpen(true)}
       />
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
