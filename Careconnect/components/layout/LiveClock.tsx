@@ -1,25 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useNow } from '@/hooks/useNow';
 
 export function LiveClock() {
-  const [now, setNow] = useState<Date | null>(null);
+  const timestamp = useNow();
 
-  useEffect(() => {
-    const tick = () => setNow(new Date());
-    const timeout = setTimeout(tick, 0);
-    const interval = setInterval(tick, 1000);
-    return () => {
-      clearTimeout(timeout);
-      clearInterval(interval);
-    };
-  }, []);
-
-  if (!now) {
+  if (timestamp === null) {
     return (
       <div className="h-4 w-52 animate-pulse rounded bg-slate-300/70" aria-hidden="true" />
     );
   }
+
+  const now = new Date(timestamp);
 
   const formattedDate = now.toLocaleDateString('en-US', {
     month: 'long',

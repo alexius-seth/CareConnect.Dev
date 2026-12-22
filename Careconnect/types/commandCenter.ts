@@ -13,7 +13,7 @@ export interface EmergencyCode {
   calledBy: string;
   respondingCount: number;
   respondingNames: string;
-  elapsedSeconds: number;
+  startedAt: number; // Unix timestamp (ms)
   status: 'Responding' | 'Cleared';
 }
 
@@ -24,7 +24,8 @@ export interface NurseCallItem {
   reason: string;
   assignedTo: string;
   escalation?: 'Escalated L2' | 'Escalated L1';
-  elapsedSeconds: number;
+  startedAt: number; // Unix timestamp (ms)
+  acceptedAt?: number; // Unix timestamp (ms), stops the timer
   status: 'Active' | 'Accepted' | 'Done';
 }
 

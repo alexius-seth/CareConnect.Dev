@@ -2,7 +2,7 @@
 'use client';
 
 import { WaitingCallerItem } from '@/types/contactCenter';
-import { formatTimer } from '@/lib/formatTimer';
+import { ElapsedTimer } from '@/components/ui/ElapsedTimer';
 
 interface WaitingCallersPanelProps {
   callers: WaitingCallerItem[];
@@ -50,7 +50,7 @@ export function WaitingCallersPanel({
 
                 <div className="flex shrink-0 items-center gap-2.5">
                   <span className="text-xs font-bold text-brand-navy tabular-nums">
-                    {formatTimer(caller.waitSeconds)}
+                    <ElapsedTimer startedAt={caller.startedAt} />
                   </span>
                   <button
                     type="button"

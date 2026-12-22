@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   INITIAL_KPIS,
   INITIAL_EMERGENCY_CODES,
@@ -21,31 +21,17 @@ export default function CommandCenterPage() {
   const [codes, setCodes] = useState<EmergencyCode[]>(INITIAL_EMERGENCY_CODES);
   const [nurseCalls, setNurseCalls] = useState<NurseCallItem[]>(INITIAL_NURSE_CALLS);
 
-  // Tick active timers every second
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCodes((prev) =>
-        prev.map((c) => ({ ...c, elapsedSeconds: c.elapsedSeconds + 1 }))
-      );
-      setNurseCalls((prev) =>
-        prev.map((n) =>
-          n.status === 'Active'
-            ? { ...n, elapsedSeconds: n.elapsedSeconds + 1 }
-            : n
-        )
-      );
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
-
   const handleAllClear = (id: string) => {
     setCodes((prev) => prev.filter((c) => c.id !== id));
   };
 
   const handleAcceptCall = (id: string) => {
     setNurseCalls((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, status: 'Accepted' } : n))
+      prev.map((n) =>
+        n.id === id && n.status !== 'Accepted'
+          ? { ...n, status: 'Accepted', acceptedAt: Date.now() }
+          : n
+      )
     );
   };
 

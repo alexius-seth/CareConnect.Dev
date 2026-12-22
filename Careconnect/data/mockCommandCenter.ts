@@ -6,6 +6,7 @@ import {
   OnCallDepartment,
   HourlyTrafficPoint,
 } from '@/types/commandCenter';
+import { secondsAgo } from './mockClock';
 
 export const INITIAL_KPIS: KpiMetric[] = [
   { id: 'waiting', label: 'Callers waiting', value: 0 },
@@ -25,7 +26,7 @@ export const INITIAL_EMERGENCY_CODES: EmergencyCode[] = [
     calledBy: 'System Administrator',
     respondingCount: 1,
     respondingNames: 'System Administrator',
-    elapsedSeconds: 123, // 2:03
+    startedAt: secondsAgo(123), // 2:03
     status: 'Responding',
   },
   {
@@ -37,7 +38,7 @@ export const INITIAL_EMERGENCY_CODES: EmergencyCode[] = [
     calledBy: 'System Administrator',
     respondingCount: 1,
     respondingNames: 'Grace Dizon',
-    elapsedSeconds: 49, // 0:49
+    startedAt: secondsAgo(49), // 0:49
     status: 'Responding',
   },
 ];
@@ -50,7 +51,7 @@ export const INITIAL_NURSE_CALLS: NurseCallItem[] = [
     reason: 'Bathroom assistance',
     assignedTo: 'Kevin Lim, RN',
     escalation: 'Escalated L2',
-    elapsedSeconds: 64, // 1:04
+    startedAt: secondsAgo(64), // 1:04
     status: 'Active',
   },
   {
@@ -59,7 +60,7 @@ export const INITIAL_NURSE_CALLS: NurseCallItem[] = [
     ward: 'Surgical Ward',
     reason: 'Nurse assistance',
     assignedTo: 'Daniel Ocampo, RN',
-    elapsedSeconds: 40, // 0:40
+    startedAt: secondsAgo(40), // 0:40
     status: 'Active',
   },
   {
@@ -69,7 +70,7 @@ export const INITIAL_NURSE_CALLS: NurseCallItem[] = [
     reason: 'Nurse assistance',
     assignedTo: 'Juan Ramirez, RN',
     escalation: 'Escalated L1',
-    elapsedSeconds: 148, // 2:28
+    startedAt: secondsAgo(148), // 2:28
     status: 'Active',
   },
 ];

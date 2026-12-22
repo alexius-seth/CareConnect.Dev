@@ -1,13 +1,13 @@
 // app/dashboard/operator-panel/page.tsx
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   OPERATOR_DEPARTMENTS,
   INITIAL_LIVE_INTERNAL_CALLS,
 } from '@/data/mockOperatorPanel';
 import { ON_CALL_NOW } from '@/data/mockCommandCenter';
-import { LiveInternalCall, PresenceStatus } from '@/types/operatorPanel';
+import { PresenceStatus } from '@/types/operatorPanel';
 import { OperatorFilterBar } from '@/components/operator-panel/OperatorFilterBar';
 import { DepartmentExtensionsBoard } from '@/components/operator-panel/DepartmentExtensionsBoard';
 import { LiveInternalCallsCard } from '@/components/operator-panel/LiveInternalCallsCard';
@@ -20,19 +20,7 @@ export default function OperatorPanelPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDepartment, setSelectedDepartment] = useState('All');
   const [selectedStatus, setSelectedStatus] = useState<PresenceStatus | 'All'>('All');
-  const [liveCalls, setLiveCalls] = useState<LiveInternalCall[]>(
-    INITIAL_LIVE_INTERNAL_CALLS
-  );
   const { notice, showNotice } = useNotice();
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setLiveCalls((prev) =>
-        prev.map((c) => ({ ...c, elapsedSeconds: c.elapsedSeconds + 1 }))
-      );
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   const departmentNames = useMemo(
     () => OPERATOR_DEPARTMENTS.map((d) => d.department),
@@ -102,7 +90,7 @@ export default function OperatorPanelPage() {
 
         {/* Right: Live Internal Calls, Waiting Callers, On-Call Quick Dial */}
         <div className="space-y-4 lg:col-span-4">
-          <LiveInternalCallsCard calls={liveCalls} />
+          <LiveInternalCallsCard calls={INITIAL_LIVE_INTERNAL_CALLS} />
           <WaitingCallersCard count={0} />
           <OnCallNowCard departments={ON_CALL_NOW} />
         </div>

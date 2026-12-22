@@ -1,31 +1,18 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { ActiveEmergencyCode } from '@/types/emergency';
 import { EMERGENCY_CODE_MAP } from '@/data/emergencyCodes';
-import { formatTimer } from '@/lib/formatTimer';
+import { ElapsedTimer } from '@/components/ui/ElapsedTimer';
 
 interface ActiveCodesListProps {
   activeCodes: ActiveEmergencyCode[];
-  onAllClear: (id: string, elapsedFormatted: string) => void;
+  onAllClear: (id: string) => void;
 }
 
 export function ActiveCodesList({
   activeCodes,
   onAllClear,
 }: ActiveCodesListProps) {
-  const [now, setNow] = useState<number | null>(null);
-
-  useEffect(() => {
-    const tick = () => setNow(Date.now());
-    const timeout = setTimeout(tick, 0);
-    const interval = setInterval(tick, 1000);
-    return () => {
-      clearTimeout(timeout);
-      clearInterval(interval);
-    };
-  }, []);
-
   return (
     <section
       aria-labelledby="active-codes-heading"
@@ -56,7 +43,6 @@ export function ActiveCodesList({
         <div className="card-scroll max-h-56 divide-y divide-slate-100 overflow-y-auto pr-1">
           {activeCodes.map((item) => {
             const def = EMERGENCY_CODE_MAP[item.codeKey];
-            const elapsed = now !== null ? formatTimer((now - item.calledAt) / 1000) : '0:00';
 
             return (
               <div
@@ -90,11 +76,9 @@ export function ActiveCodesList({
 
                 {/* Right: Timer + Status pill + All clear button */}
                 <div className="flex shrink-0 items-center justify-between gap-6 pl-4 sm:justify-end sm:pl-0">
-                  <span
-                    className="text-xs font-bold text-alert tabular-nums"
-                    aria-label={`Elapsed time ${elapsed}`}
-                  >
-                    {elapsed}
+                  <span className="text-xs font-bold text-alert tabular-nums">
+                    <span className="sr-only">Elapsed time </span>
+                    <ElapsedTimer startedAt={item.calledAt} />
                   </span>
 
                   <div className="flex flex-col items-end gap-1.5">
@@ -103,7 +87,7 @@ export function ActiveCodesList({
                     </span>
                     <button
                       type="button"
-                      onClick={() => onAllClear(item.id, elapsed)}
+                      onClick={() => onAllClear(item.id)}
                       className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-brand-navy shadow-2xs transition hover:bg-slate-50"
                     >
                       All clear

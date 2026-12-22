@@ -1,6 +1,6 @@
 // components/operator-panel/LiveInternalCallsCard.tsx
 import { LiveInternalCall } from '@/types/operatorPanel';
-import { formatTimer } from '@/lib/formatTimer';
+import { ElapsedTimer } from '@/components/ui/ElapsedTimer';
 
 interface LiveInternalCallsCardProps {
   calls: LiveInternalCall[];
@@ -41,7 +41,7 @@ export function LiveInternalCallsCard({ calls }: LiveInternalCallsCardProps) {
                 </div>
 
                 <span className="shrink-0 text-[11px] font-bold text-brand-navy tabular-nums">
-                  {formatTimer(call.elapsedSeconds)}
+                  <ElapsedTimer startedAt={call.startedAt} />
                 </span>
               </div>
             ))}

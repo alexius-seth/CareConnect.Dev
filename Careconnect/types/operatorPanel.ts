@@ -28,5 +28,5 @@ export interface LiveInternalCall {
   from: string;
   to: string;
   detail: string;
-  elapsedSeconds: number;
+  startedAt: number; // Unix timestamp (ms)
 }

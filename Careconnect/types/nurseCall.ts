@@ -15,7 +15,7 @@ export interface NurseCallRequest {
   assignedNurse: string;
   badgeText?: string;
   badgeVariant?: 'escalated' | 'enroute';
-  elapsedSeconds: number;
+  startedAt: number; // Unix timestamp (ms)
   status: 'Open' | 'Accepted';
 }
 

@@ -1,7 +1,7 @@
 // app/dashboard/contact-center/page.tsx
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   CONTACT_CENTER_QUEUES,
   INITIAL_WAITING_CALLERS,
@@ -18,16 +18,6 @@ export default function ContactCenterPage() {
     INITIAL_WAITING_CALLERS
   );
   const { notice, showNotice } = useNotice();
-
-  // Tick waiting caller timers every second
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCallers((prev) =>
-        prev.map((c) => ({ ...c, waitSeconds: c.waitSeconds + 1 }))
-      );
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   const handleAcceptCaller = (id: string) => {
     const caller = callers.find((c) => c.id === id);

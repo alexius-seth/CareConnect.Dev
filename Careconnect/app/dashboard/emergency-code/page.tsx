@@ -12,6 +12,7 @@ import {
   ActiveEmergencyCode,
   EmergencyCodeHistoryItem,
 } from '@/types/emergency';
+import { formatTimer } from '@/lib/formatTimer';
 
 export default function EmergencyCodesPage() {
   const [activeCodes, setActiveCodes] = useState<ActiveEmergencyCode[]>([]);
@@ -26,7 +27,7 @@ export default function EmergencyCodesPage() {
     return () => clearTimeout(timeout);
   }, []);
 
-  const handleAllClear = (id: string, elapsedFormatted: string) => {
+  const handleAllClear = (id: string) => {
     const target = activeCodes.find((c) => c.id === id);
     if (!target) return;
 
@@ -51,7 +52,7 @@ export default function EmergencyCodesPage() {
       calledAtFormatted,
       calledBy: target.calledBy,
       firstResponse: '—', // Response times are not tracked yet
-      duration: elapsedFormatted,
+      duration: formatTimer((Date.now() - target.calledAt) / 1000),
       outcome: 'All Clear',
     };
 

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { BellRing } from 'lucide-react';
 import { EmergencyCode } from '@/types/commandCenter';
-import { formatTimer } from '@/lib/formatTimer';
+import { ElapsedTimer } from '@/components/ui/ElapsedTimer';
 
 interface EmergencyCodesCardProps {
   codes: EmergencyCode[];
@@ -76,7 +76,7 @@ export function EmergencyCodesCard({
                         isRed ? 'text-red-600' : 'text-blue-600'
                       }`}
                     >
-                      {formatTimer(item.elapsedSeconds)}
+                      <ElapsedTimer startedAt={item.startedAt} />
                     </span>
 
                     <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">

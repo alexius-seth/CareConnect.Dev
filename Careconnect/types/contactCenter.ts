@@ -19,7 +19,7 @@ export interface WaitingCallerItem {
   phone: string;
   queueAndIvr: string;
   dotColorClass: string;
-  waitSeconds: number;
+  startedAt: number; // Unix timestamp (ms)
 }
 
 export interface IvrMenuOption {

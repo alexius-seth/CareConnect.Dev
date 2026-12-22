@@ -4,6 +4,7 @@ import {
   LiveInternalCall,
   PresenceStatus,
 } from '@/types/operatorPanel';
+import { secondsAgo } from './mockClock';
 
 export const PRESENCE_LEGEND: { status: PresenceStatus; dotClass: string }[] = [
   { status: 'Available', dotClass: 'bg-green-600' },
@@ -96,6 +97,6 @@ export const INITIAL_LIVE_INTERNAL_CALLS: LiveInternalCall[] = [
     from: 'Rosario Aquino, RN',
     to: 'System Administrator (1000)',
     detail: 'Ringing 1 · Internal',
-    elapsedSeconds: 64, // 1:04
+    startedAt: secondsAgo(64), // 1:04
   },
 ];

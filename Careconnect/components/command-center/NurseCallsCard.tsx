@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { NurseCallItem } from '@/types/commandCenter';
-import { formatTimer } from '@/lib/formatTimer';
+import { ElapsedTimer } from '@/components/ui/ElapsedTimer';
 
 interface NurseCallsCardProps {
   calls: NurseCallItem[];
@@ -79,7 +79,10 @@ export function NurseCallsCard({
                           : 'text-slate-700'
                       }`}
                     >
-                      {formatTimer(call.elapsedSeconds)}
+                      <ElapsedTimer
+                        startedAt={call.startedAt}
+                        stoppedAt={call.acceptedAt}
+                      />
                     </span>
 
                     <button

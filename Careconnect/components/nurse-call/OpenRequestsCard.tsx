@@ -3,7 +3,7 @@
 
 import { Bell } from 'lucide-react';
 import { NurseCallRequest } from '@/types/nurseCall';
-import { formatTimer } from '@/lib/formatTimer';
+import { ElapsedTimer } from '@/components/ui/ElapsedTimer';
 
 interface OpenRequestsCardProps {
   requests: NurseCallRequest[];
@@ -88,7 +88,7 @@ export function OpenRequestsCard({
                           isEscalated ? 'text-red-600' : 'text-brand-navy'
                         }`}
                       >
-                        {formatTimer(req.elapsedSeconds)}
+                        <ElapsedTimer startedAt={req.startedAt} />
                       </span>
                     </div>
 
