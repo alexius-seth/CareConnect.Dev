@@ -14,7 +14,7 @@ export interface OnCallShift {
   id: string;
   departmentId: string;
   staffName: string;
-  dayKey: 'tue' | 'wed' | 'thu' | 'fri';
+  dayKey: string; // Local date, YYYY-MM-DD
   label: string;
   untilTime: string; // e.g. '08:00 PM'
   startsAt?: string;
@@ -22,7 +22,7 @@ export interface OnCallShift {
 }
 
 export interface RosterDayColumn {
-  key: 'tue' | 'wed' | 'thu' | 'fri';
+  key: string; // Local date, YYYY-MM-DD
   header: string;
   isToday: boolean;
 }

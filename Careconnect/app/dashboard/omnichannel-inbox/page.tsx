@@ -29,7 +29,14 @@ export default function OmnichannelInboxPage() {
   }, [threads, statusFilter, activeChannel, searchQuery]);
 
   const activeThread =
-    threads.find((t) => t.id === selectedThreadId) ?? filteredThreads[0] ?? null;
+    threads.find(
+      (t) =>
+        t.id === selectedThreadId &&
+        t.status === statusFilter &&
+        t.channel === activeChannel
+    ) ??
+    filteredThreads[0] ??
+    null;
 
   const handleSendMessage = (threadId: string, text: string) => {
     const now = new Date().toLocaleTimeString([], {
@@ -119,7 +126,9 @@ export default function OmnichannelInboxPage() {
         </div>
 
         <div className="lg:col-span-8 xl:col-span-9">
+          {/* Keyed so an unsent draft never carries over to another contact */}
           <ChatThreadPanel
+            key={activeThread?.id ?? 'none'}
             thread={activeThread}
             onSendMessage={handleSendMessage}
           />

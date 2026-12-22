@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { CallQueueRow } from '@/types/careconnect';
 
 interface CallQueuesCardProps {
@@ -9,12 +10,12 @@ export function CallQueuesCard({ queues }: CallQueuesCardProps) {
     <section className="flex h-64 flex-col rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
       <div className="mb-3 flex shrink-0 items-center justify-between gap-2">
         <h2 className="text-base font-bold text-[#1E3A5F]">Call queues</h2>
-        <button
-          type="button"
+        <Link
+          href="/dashboard/contact-center"
           className="rounded-lg bg-[#9EE0B8] px-3 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-[#8AD6A8]"
         >
           Contact center
-        </button>
+        </Link>
       </div>
 
       <div className="card-scroll flex-1 overflow-auto">

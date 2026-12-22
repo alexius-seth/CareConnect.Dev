@@ -1,21 +1,32 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { CurrentOnCallGrid } from '@/components/on-call-roster/CurrentOnCallGrid';
 import { RosterScheduleTable } from '@/components/on-call-roster/RosterScheduleTable';
 import { AddShiftModal } from '@/components/on-call-roster/AddShiftModal';
 import {
   DEPARTMENTS,
-  INITIAL_SHIFTS,
-  ROSTER_DAYS,
   STAFF_OPTIONS,
+  getInitialShifts,
+  getRosterDays,
 } from '@/data/onCallRoster';
-import { OnCallShift } from '@/types/roster';
+import { OnCallShift, RosterDayColumn } from '@/types/roster';
 
 export default function OnCallRosterPage() {
-  const [shifts, setShifts] = useState<OnCallShift[]>(INITIAL_SHIFTS);
+  const [shifts, setShifts] = useState<OnCallShift[]>([]);
+  const [days, setDays] = useState<RosterDayColumn[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Read the date in the browser: this page is prerendered at build time
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      const today = new Date();
+      setDays(getRosterDays(today));
+      setShifts(getInitialShifts(today));
+    }, 0);
+    return () => clearTimeout(timeout);
+  }, []);
 
   const handleRemoveShift = (shiftId: string) => {
     setShifts((prev) => prev.filter((s) => s.id !== shiftId));
@@ -41,6 +52,15 @@ export default function OnCallRosterPage() {
     });
   };
 
+  if (days.length === 0) {
+    return (
+      <div
+        className="mt-3 h-96 animate-pulse rounded-xl bg-slate-200/60"
+        aria-hidden="true"
+      />
+    );
+  }
+
   return (
     <div className="space-y-4 pt-3">
       {/* Top Action Row */}
@@ -56,12 +76,16 @@ export default function OnCallRosterPage() {
       </div>
 
       {/* 2x5 Department Summary Cards */}
-      <CurrentOnCallGrid departments={DEPARTMENTS} shifts={shifts} />
+      <CurrentOnCallGrid
+        departments={DEPARTMENTS}
+        shifts={shifts}
+        todayKey={days[0].key}
+      />
 
       {/* Weekly Schedule Matrix */}
       <RosterScheduleTable
         departments={DEPARTMENTS}
-        days={ROSTER_DAYS}
+        days={days}
         shifts={shifts}
         onRemoveShift={handleRemoveShift}
       />
@@ -70,6 +94,7 @@ export default function OnCallRosterPage() {
       <AddShiftModal
         isOpen={isModalOpen}
         departments={DEPARTMENTS}
+        days={days}
         staffOptions={STAFF_OPTIONS}
         onClose={() => setIsModalOpen(false)}
         onSave={handleSaveShift}

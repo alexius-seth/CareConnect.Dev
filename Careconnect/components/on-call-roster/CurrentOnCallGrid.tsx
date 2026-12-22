@@ -6,11 +6,13 @@ import { DepartmentInfo, OnCallShift } from '@/types/roster';
 interface CurrentOnCallGridProps {
   departments: DepartmentInfo[];
   shifts: OnCallShift[];
+  todayKey: string;
 }
 
 export function CurrentOnCallGrid({
   departments,
   shifts,
+  todayKey,
 }: CurrentOnCallGridProps) {
   return (
     <section
@@ -18,9 +20,9 @@ export function CurrentOnCallGrid({
       className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5"
     >
       {departments.map((dept) => {
-        // Show today's ('tue') shift on the summary card
+        // Show today's shift on the summary card
         const activeShift = shifts.find(
-          (s) => s.departmentId === dept.id && s.dayKey === 'tue'
+          (s) => s.departmentId === dept.id && s.dayKey === todayKey
         );
 
         return (

@@ -20,7 +20,11 @@ export default function EmergencyCodesPage() {
     useState<EmergencyCodeHistoryItem[]>(INITIAL_HISTORY);
 
   useEffect(() => {
-    setActiveCodes(getInitialActiveCodes(Date.now()));
+    const timeout = setTimeout(() => {
+      const initialCodes = getInitialActiveCodes(Date.now());
+      setActiveCodes((prev) => [...prev, ...initialCodes]);
+    }, 0);
+    return () => clearTimeout(timeout);
   }, []);
 
   const handleCallCode = (

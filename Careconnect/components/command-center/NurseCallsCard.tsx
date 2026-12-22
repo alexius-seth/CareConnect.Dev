@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { NurseCallItem } from '@/types/careconnect';
 
 interface NurseCallsCardProps {
@@ -23,12 +24,12 @@ export function NurseCallsCard({
     <section className="flex h-60 flex-col rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
       <div className="mb-3 flex shrink-0 items-center justify-between gap-2">
         <h2 className="text-base font-bold text-[#1E3A5F]">Nurse calls</h2>
-        <button
-          type="button"
+        <Link
+          href="/dashboard/nurse-call"
           className="rounded-lg bg-[#9EE0B8] px-3 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-[#8AD6A8]"
         >
           Open board
-        </button>
+        </Link>
       </div>
 
       <div className="card-scroll flex-1 overflow-y-auto pr-1">
