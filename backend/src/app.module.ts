@@ -1,6 +1,7 @@
 import { Controller, Get, Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TelephonyModule } from './telephony/telephony.module';
+import { AuthModule } from './auth/auth.module';
 
 @Controller('health')
 class HealthController {
@@ -14,6 +15,7 @@ class HealthController {
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     TelephonyModule,
+    AuthModule,
   ],
   controllers: [HealthController],
 })
