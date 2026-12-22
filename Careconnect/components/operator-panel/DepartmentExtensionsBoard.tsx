@@ -5,6 +5,13 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Phone } from 'lucide-react';
 import { OperatorDepartmentGroup, PresenceStatus } from '@/types/operatorPanel';
 
+const VISIBLE_COUNT = 3;
+
+// Filtering can shrink a list below the position it was scrolled to
+function clampOffset(offset: number, total: number) {
+  return Math.min(Math.max(0, offset), Math.max(0, total - VISIBLE_COUNT));
+}
+
 interface DepartmentExtensionsBoardProps {
   groups: OperatorDepartmentGroup[];
   onDialExtension: (targetLabel: string, ext: string) => void;
@@ -36,12 +43,9 @@ export function DepartmentExtensionsBoard({
   const [offsets, setOffsets] = useState<Record<string, number>>({});
 
   const handleShift = (deptId: string, delta: number, total: number) => {
-    const visibleCount = 3;
-    const maxOffset = Math.max(0, total - visibleCount);
     setOffsets((prev) => {
-      const current = prev[deptId] ?? 0;
-      const next = Math.min(maxOffset, Math.max(0, current + delta));
-      return { ...prev, [deptId]: next };
+      const current = clampOffset(prev[deptId] ?? 0, total);
+      return { ...prev, [deptId]: clampOffset(current + delta, total) };
     });
   };
 
@@ -53,10 +57,16 @@ export function DepartmentExtensionsBoard({
         </div>
       ) : (
         groups.map((group) => {
-          const offset = offsets[group.id] ?? 0;
-          const visibleCards = group.extensions.slice(offset, offset + 3);
+          const offset = clampOffset(
+            offsets[group.id] ?? 0,
+            group.extensions.length
+          );
+          const visibleCards = group.extensions.slice(
+            offset,
+            offset + VISIBLE_COUNT
+          );
           const canPrev = offset > 0;
-          const canNext = offset + 3 < group.extensions.length;
+          const canNext = offset + VISIBLE_COUNT < group.extensions.length;
 
           return (
             <div key={group.id} className="space-y-2.5">

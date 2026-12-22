@@ -11,7 +11,6 @@ import {
 import {
   ActiveEmergencyCode,
   EmergencyCodeHistoryItem,
-  EmergencyCodeKey,
 } from '@/types/emergency';
 
 export default function EmergencyCodesPage() {
@@ -27,34 +26,18 @@ export default function EmergencyCodesPage() {
     return () => clearTimeout(timeout);
   }, []);
 
-  const handleCallCode = (
-    codeKey: EmergencyCodeKey,
-    location: string,
-    department: string
-  ) => {
-    const newCode: ActiveEmergencyCode = {
-      id: `act-${Date.now()}`,
-      codeKey,
-      location,
-      department,
-      calledBy: 'System Administrator',
-      calledAt: Date.now(),
-      responders: ['System Administrator'],
-      status: 'Responding',
-    };
-    setActiveCodes((prev) => [newCode, ...prev]);
-  };
-
   const handleAllClear = (id: string, elapsedFormatted: string) => {
     const target = activeCodes.find((c) => c.id === id);
     if (!target) return;
 
-    const nowFormatted = new Date().toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-    }) +
+    const calledAt = new Date(target.calledAt);
+    const calledAtFormatted =
+      calledAt.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+      }) +
       ', ' +
-      new Date().toLocaleTimeString('en-US', {
+      calledAt.toLocaleTimeString('en-US', {
         hour: '2-digit',
         minute: '2-digit',
         hour12: true,
@@ -65,9 +48,9 @@ export default function EmergencyCodesPage() {
       codeKey: target.codeKey,
       room: target.location,
       department: target.department,
-      calledAtFormatted: nowFormatted,
+      calledAtFormatted,
       calledBy: target.calledBy,
-      firstResponse: '10s',
+      firstResponse: '—', // Response times are not tracked yet
       duration: elapsedFormatted,
       outcome: 'All Clear',
     };
@@ -78,7 +61,7 @@ export default function EmergencyCodesPage() {
 
   return (
     <div className="space-y-4 pt-4">
-      <CodeCallGrid onCallCode={handleCallCode} />
+      <CodeCallGrid />
       <ActiveCodesList activeCodes={activeCodes} onAllClear={handleAllClear} />
       <RecentHistoryTable history={history} />
     </div>

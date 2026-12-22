@@ -104,8 +104,9 @@ export default function MessagingPage() {
           onAcknowledge={handleAcknowledge}
         />
 
-        {/* Composer */}
+        {/* Keyed so a draft and its priority never carry over to another channel */}
         <MessageComposer
+          key={activeChannel.id}
           activeChannel={activeChannel}
           onSendMessage={handleSendMessage}
         />

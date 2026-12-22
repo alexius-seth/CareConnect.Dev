@@ -53,22 +53,6 @@ export default function CommandCenterPage() {
     setNurseCalls((prev) => prev.filter((n) => n.id !== id));
   };
 
-  const handleCallCodeModal = () => {
-    const newCode: EmergencyCode = {
-      id: `ec-${Date.now()}`,
-      codeName: 'Code Blue',
-      accentColor: 'blue',
-      location: 'Ward 2B · Medical Ward',
-      description: 'Urgent medical response requested',
-      calledBy: 'System Administrator',
-      respondingCount: 1,
-      respondingNames: 'System Administrator',
-      elapsedSeconds: 0,
-      status: 'Responding',
-    };
-    setCodes((prev) => [newCode, ...prev]);
-  };
-
   return (
     <div className="space-y-4">
       <KpiStrip metrics={INITIAL_KPIS} />
@@ -79,7 +63,6 @@ export default function CommandCenterPage() {
           <EmergencyCodesCard
             codes={codes}
             onAllClear={handleAllClear}
-            onCallCodeClick={handleCallCodeModal}
           />
 
           <NurseCallsCard

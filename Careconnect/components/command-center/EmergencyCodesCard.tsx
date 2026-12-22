@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { BellRing } from 'lucide-react';
 import { EmergencyCode } from '@/types/commandCenter';
 import { formatTimer } from '@/lib/formatTimer';
@@ -7,26 +8,23 @@ import { formatTimer } from '@/lib/formatTimer';
 interface EmergencyCodesCardProps {
   codes: EmergencyCode[];
   onAllClear: (id: string) => void;
-  onCallCodeClick: () => void;
 }
 
 export function EmergencyCodesCard({
   codes,
   onAllClear,
-  onCallCodeClick,
 }: EmergencyCodesCardProps) {
   return (
     <section className="flex h-56 flex-col rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
       <div className="mb-3 flex shrink-0 items-center justify-between gap-2">
         <h2 className="text-base font-bold text-brand-navy">Emergency Codes</h2>
-        <button
-          type="button"
-          onClick={onCallCodeClick}
+        <Link
+          href="/dashboard/emergency-code"
           className="inline-flex items-center gap-1.5 rounded-lg bg-brand-mint px-3 py-1.5 text-xs font-semibold text-brand-navy transition hover:bg-brand-mint-hover"
         >
           <BellRing className="h-3.5 w-3.5" />
           <span>Call a code</span>
-        </button>
+        </Link>
       </div>
 
       <div className="card-scroll flex-1 overflow-y-auto pr-1">
