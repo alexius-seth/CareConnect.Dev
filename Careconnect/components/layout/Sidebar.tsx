@@ -1,6 +1,7 @@
 // components/layout/Sidebar.tsx
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -21,6 +22,9 @@ import {
   Users,
   Network,
   Sliders,
+  Monitor,
+  AppWindow,
+  ChevronDown,
   X,
   LucideIcon,
 } from 'lucide-react';
@@ -44,6 +48,8 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Users,
   Network,
   Sliders,
+  Monitor,
+  AppWindow,
 };
 
 interface SidebarProps {
@@ -53,6 +59,13 @@ interface SidebarProps {
 
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
   const pathname = usePathname();
+  const [expandedMenus, setExpandedMenus] = useState<string[]>([]);
+
+  const toggleMenu = (href: string) => {
+    setExpandedMenus((prev) =>
+      prev.includes(href) ? prev.filter((h) => h !== href) : [...prev, href]
+    );
+  };
 
   return (
     <>
@@ -103,31 +116,80 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
               const IconComponent = ICON_MAP[item.icon] || LayoutGrid;
               const isActive =
                 pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const isExpanded = expandedMenus.includes(item.href);
+              const submenuId = `submenu-${item.href.split('/').pop()}`;
 
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => {
-                    if (window.innerWidth < 1024) onClose();
-                  }}
-                  className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition ${
-                    isActive
-                      ? 'bg-[#366A96] text-white shadow-xs'
-                      : 'text-white/90 hover:bg-brand-blue-hover hover:text-white'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <IconComponent className="h-4 w-4 shrink-0 opacity-90" />
-                    <span className="whitespace-nowrap">{item.label}</span>
-                  </span>
+                <div key={item.href}>
+                  <div
+                    className={`flex items-center rounded-lg text-[13px] font-medium transition ${
+                      isActive
+                        ? 'bg-[#366A96] text-white shadow-xs'
+                        : 'text-white/90 hover:bg-brand-blue-hover hover:text-white'
+                    }`}
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={() => {
+                        if (window.innerWidth < 1024) onClose();
+                      }}
+                      className="flex min-w-0 flex-1 items-center justify-between rounded-lg px-2.5 py-1.5"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <IconComponent className="h-4 w-4 shrink-0 opacity-90" />
+                        <span className="whitespace-nowrap">{item.label}</span>
+                      </span>
 
-                  {item.badge !== undefined && item.badge > 0 && (
-                    <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-mint px-1.5 text-[10px] font-bold text-brand-navy">
-                      {item.badge}
-                    </span>
+                      {item.badge !== undefined && item.badge > 0 && (
+                        <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-mint px-1.5 text-[10px] font-bold text-brand-navy">
+                          {item.badge}
+                        </span>
+                      )}
+                    </Link>
+
+                    {item.children && (
+                      <button
+                        type="button"
+                        onClick={() => toggleMenu(item.href)}
+                        aria-expanded={isExpanded}
+                        aria-controls={submenuId}
+                        aria-label={`${item.label} submenu`}
+                        className="shrink-0 rounded-lg px-2.5 py-1.5"
+                      >
+                        <ChevronDown
+                          className={`h-4 w-4 transition-transform duration-200 ${
+                            isExpanded ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                    )}
+                  </div>
+
+                  {item.children && (
+                    <ul
+                      id={submenuId}
+                      hidden={!isExpanded}
+                      className="mt-0.5 space-y-0.5 pl-4"
+                    >
+                      {item.children.map((child) => {
+                        const ChildIcon = ICON_MAP[child.icon] || LayoutGrid;
+
+                        return (
+                          <li key={child.label}>
+                            {/* TODO: open this item's modal once it is designed */}
+                            <button
+                              type="button"
+                              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-[13px] font-medium text-white/90 transition hover:bg-brand-blue-hover hover:text-white"
+                            >
+                              <ChildIcon className="h-4 w-4 shrink-0 opacity-90" />
+                              <span className="whitespace-nowrap">{child.label}</span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
                   )}
-                </Link>
+                </div>
               );
             })}
           </nav>
