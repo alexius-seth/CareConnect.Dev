@@ -9,6 +9,31 @@ interface CallDetailsRecordsCardProps {
   records: CallDetailRecord[];
 }
 
+const DEFAULT_FILTERS = {
+  search: '',
+  type: 'All',
+  status: 'All',
+  period: '7 days',
+};
+
+const PERIOD_MAX_DAYS: Record<string, number> = {
+  Today: 0,
+  '7 days': 7,
+  '30 days': 30,
+};
+
+// Fixed widths so columns stay in place whatever rows are shown
+const COLUMN_WIDTHS = [
+  'w-[13%]',
+  'w-[9%]',
+  'w-[19%]',
+  'w-[20%]',
+  'w-[11%]',
+  'w-[7%]',
+  'w-[7%]',
+  'w-[14%]',
+];
+
 function getStatusPillClass(status: CallDetailRecord['status']) {
   switch (status) {
     case 'ANSWERED':
@@ -23,26 +48,29 @@ function getStatusPillClass(status: CallDetailRecord['status']) {
 export function CallDetailsRecordsCard({
   records,
 }: CallDetailsRecordsCardProps) {
-  const [search, setSearch] = useState('');
-  const [typeFilter, setTypeFilter] = useState('All');
-  const [statusFilter, setStatusFilter] = useState('All');
-  const [periodFilter, setPeriodFilter] = useState('7 days');
+  // Edits stay in the draft until Apply is pressed
+  const [draft, setDraft] = useState(DEFAULT_FILTERS);
+  const [applied, setApplied] = useState(DEFAULT_FILTERS);
+
+  const updateDraft = (changes: Partial<typeof DEFAULT_FILTERS>) =>
+    setDraft((prev) => ({ ...prev, ...changes }));
 
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = applied.search.trim().toLowerCase();
     return records.filter((r) => {
       const matchType =
-        typeFilter === 'All' || r.type === typeFilter.toLowerCase();
+        applied.type === 'All' || r.type === applied.type.toLowerCase();
       const matchStatus =
-        statusFilter === 'All' || r.status === statusFilter.toUpperCase();
+        applied.status === 'All' || r.status === applied.status;
+      const matchPeriod = r.daysAgo <= PERIOD_MAX_DAYS[applied.period];
       const matchSearch =
         !q ||
         r.from.toLowerCase().includes(q) ||
         r.toName.toLowerCase().includes(q) ||
         r.disposition.toLowerCase().includes(q);
-      return matchType && matchStatus && matchSearch;
+      return matchType && matchStatus && matchPeriod && matchSearch;
     });
-  }, [records, search, typeFilter, statusFilter]);
+  }, [records, applied]);
 
   return (
     <section className="flex h-[26rem] flex-col rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
@@ -51,24 +79,31 @@ export function CallDetailsRecordsCard({
           Call details records
         </h2>
         <span className="text-[11px] font-medium text-slate-400 tabular-nums">
-          300 shown
+          {filtered.length} shown
         </span>
       </div>
 
       {/* Filters Row */}
-      <div className="mb-3 grid shrink-0 grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          setApplied(draft);
+        }}
+        className="mb-3 grid shrink-0 grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5"
+      >
         <input
           type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          value={draft.search}
+          onChange={(e) => updateDraft({ search: e.target.value })}
+          aria-label="Search call records"
           placeholder="Name, number, ext"
           className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-brand-navy placeholder:text-slate-400 focus:border-brand-blue focus:outline-none"
         />
 
         <div className="relative">
           <select
-            value={typeFilter}
-            onChange={(e) => setTypeFilter(e.target.value)}
+            value={draft.type}
+            onChange={(e) => updateDraft({ type: e.target.value })}
             aria-label="Filter by call type"
             className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-1.5 pr-8 pl-3 text-xs text-brand-navy focus:border-brand-blue focus:outline-none"
           >
@@ -81,8 +116,8 @@ export function CallDetailsRecordsCard({
 
         <div className="relative">
           <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
+            value={draft.status}
+            onChange={(e) => updateDraft({ status: e.target.value })}
             aria-label="Filter by call status"
             className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-1.5 pr-8 pl-3 text-xs text-brand-navy focus:border-brand-blue focus:outline-none"
           >
@@ -96,8 +131,8 @@ export function CallDetailsRecordsCard({
 
         <div className="relative">
           <select
-            value={periodFilter}
-            onChange={(e) => setPeriodFilter(e.target.value)}
+            value={draft.period}
+            onChange={(e) => updateDraft({ period: e.target.value })}
             aria-label="Filter by period"
             className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-1.5 pr-8 pl-3 text-xs text-brand-navy focus:border-brand-blue focus:outline-none"
           >
@@ -109,16 +144,21 @@ export function CallDetailsRecordsCard({
         </div>
 
         <button
-          type="button"
+          type="submit"
           className="rounded-lg bg-brand-mint px-4 py-1.5 text-xs font-semibold text-brand-navy transition hover:bg-brand-mint-hover"
         >
           Apply
         </button>
-      </div>
+      </form>
 
       {/* Table */}
-      <div className="card-scroll flex-1 overflow-auto">
-        <table className="w-full min-w-[780px] border-collapse text-left">
+      <div className="card-scroll flex-1 overflow-auto [scrollbar-gutter:stable]">
+        <table className="w-full min-w-[880px] table-fixed border-collapse text-left">
+          <colgroup>
+            {COLUMN_WIDTHS.map((width, idx) => (
+              <col key={idx} className={width} />
+            ))}
+          </colgroup>
           <thead className="sticky top-0 z-10 bg-slate-50/95">
             <tr className="border-b border-slate-200 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
               <th className="px-3 py-2">Time</th>
@@ -133,7 +173,7 @@ export function CallDetailsRecordsCard({
           </thead>
           <tbody className="divide-y divide-slate-100 text-[11px]">
             {filtered.map((rec) => (
-              <tr key={rec.id} className="hover:bg-slate-50/60">
+              <tr key={rec.id} className="h-12 hover:bg-slate-50/60">
                 <td className="px-3 py-2.5 whitespace-nowrap text-slate-600 tabular-nums">
                   {rec.time}
                 </td>
@@ -171,6 +211,16 @@ export function CallDetailsRecordsCard({
                 </td>
               </tr>
             ))}
+            {filtered.length === 0 && (
+              <tr>
+                <td
+                  colSpan={COLUMN_WIDTHS.length}
+                  className="px-3 py-10 text-center text-xs text-slate-500"
+                >
+                  No call records match these filters.
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>

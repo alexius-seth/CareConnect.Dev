@@ -45,4 +45,5 @@ export interface CallDetailRecord {
   wait: string;
   talk: string;
   disposition: string;
+  daysAgo: number;
 }

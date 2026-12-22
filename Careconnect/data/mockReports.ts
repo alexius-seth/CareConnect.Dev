@@ -91,12 +91,12 @@ export const TOP_AGENTS_7D: HorizontalMetricBar[] = [
 ];
 
 export const INITIAL_CDR_RECORDS: CallDetailRecord[] = [
-  { id: 'cdr-1', time: 'Dec 17, 04:19 PM', type: 'inbound', from: '0912 345 6789', toName: 'Rommel Bautista (1002)', toSub: 'Switchboard / Operator', status: 'ANSWERED', wait: '22s', talk: '1:14', disposition: 'Appointment booked' },
-  { id: 'cdr-2', time: 'Dec 17, 04:03 PM', type: 'internal', from: 'Rosario Aquino, RN (1411)', toName: 'Ramon Fernandez, RPh (1903)', status: 'ABANDONED', wait: '22s', talk: '1:14', disposition: '' },
-  { id: 'cdr-3', time: 'Dec 17, 03:59 PM', type: 'internal', from: 'Maricel Flores, RN (1311)', toName: 'Dr. Miguel Santos (1101)', status: 'MISSED', wait: '108s', talk: '', disposition: '' },
-  { id: 'cdr-4', time: 'Dec 17, 03:57 PM', type: 'inbound', from: '0927 896 3233', toName: 'Rommel Bautista (1002)', toSub: 'Switchboard / Operator', status: 'ANSWERED', wait: '22s', talk: '1:14', disposition: 'Transferred' },
-  { id: 'cdr-5', time: 'Dec 17, 03:56 PM', type: 'internal', from: 'Daniel Ocampo, RN (1512)', toName: 'Dr. Carlos Villanueva (1201)', status: 'ANSWERED', wait: '22s', talk: '1:14', disposition: 'Information given' },
-  { id: 'cdr-6', time: 'Dec 17, 02:50 PM', type: 'inbound', from: '0912 345 6789', toName: 'Rommel Bautista (1002)', toSub: 'Switchboard / Operator', status: 'ANSWERED', wait: '22s', talk: '1:14', disposition: '' },
-  { id: 'cdr-7', time: 'Dec 17, 01:58 PM', type: 'internal', from: 'Kevin Lim, RN (1212)', toName: 'Lea Pascual, RN (1513)', status: 'ANSWERED', wait: '22s', talk: '1:14', disposition: '' },
-  { id: 'cdr-8', time: 'Dec 17, 01:32 PM', type: 'inbound', from: '0920 542 4621', toName: 'Joy Marquez (1921)', toSub: 'Billing & PhilHealth', status: 'ANSWERED', wait: '22s', talk: '1:14', disposition: '' },
+  { id: 'cdr-1', time: 'Dec 17, 04:19 PM', type: 'inbound', from: '0912 345 6789', toName: 'Rommel Bautista (1002)', toSub: 'Switchboard / Operator', status: 'ANSWERED', wait: '22s', talk: '1:14', disposition: 'Appointment booked', daysAgo: 0 },
+  { id: 'cdr-2', time: 'Dec 17, 04:03 PM', type: 'internal', from: 'Rosario Aquino, RN (1411)', toName: 'Ramon Fernandez, RPh (1903)', status: 'ABANDONED', wait: '22s', talk: '1:14', disposition: '', daysAgo: 0 },
+  { id: 'cdr-3', time: 'Dec 17, 03:59 PM', type: 'internal', from: 'Maricel Flores, RN (1311)', toName: 'Dr. Miguel Santos (1101)', status: 'MISSED', wait: '108s', talk: '', disposition: '', daysAgo: 0 },
+  { id: 'cdr-4', time: 'Dec 17, 03:57 PM', type: 'inbound', from: '0927 896 3233', toName: 'Rommel Bautista (1002)', toSub: 'Switchboard / Operator', status: 'ANSWERED', wait: '22s', talk: '1:14', disposition: 'Transferred', daysAgo: 0 },
+  { id: 'cdr-5', time: 'Dec 17, 03:56 PM', type: 'internal', from: 'Daniel Ocampo, RN (1512)', toName: 'Dr. Carlos Villanueva (1201)', status: 'ANSWERED', wait: '22s', talk: '1:14', disposition: 'Information given', daysAgo: 0 },
+  { id: 'cdr-6', time: 'Dec 17, 02:50 PM', type: 'inbound', from: '0912 345 6789', toName: 'Rommel Bautista (1002)', toSub: 'Switchboard / Operator', status: 'ANSWERED', wait: '22s', talk: '1:14', disposition: '', daysAgo: 0 },
+  { id: 'cdr-7', time: 'Dec 14, 01:58 PM', type: 'internal', from: 'Kevin Lim, RN (1212)', toName: 'Lea Pascual, RN (1513)', status: 'ANSWERED', wait: '22s', talk: '1:14', disposition: '', daysAgo: 3 },
+  { id: 'cdr-8', time: 'Dec 2, 01:32 PM', type: 'inbound', from: '0920 542 4621', toName: 'Joy Marquez (1921)', toSub: 'Billing & PhilHealth', status: 'ANSWERED', wait: '22s', talk: '1:14', disposition: '', daysAgo: 15 },
 ];

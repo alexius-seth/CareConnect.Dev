@@ -19,7 +19,7 @@ interface NewAnnouncementCardProps {
   playAllZones: boolean;
   onPlayAllZonesChange: (checked: boolean) => void;
   onPreviewVoice: () => void;
-  onSaveShift: () => void;
+  onSendAnnouncement: () => void;
 }
 
 export function NewAnnouncementCard({
@@ -32,7 +32,7 @@ export function NewAnnouncementCard({
   playAllZones,
   onPlayAllZonesChange,
   onPreviewVoice,
-  onSaveShift,
+  onSendAnnouncement,
 }: NewAnnouncementCardProps) {
   return (
     <section className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-2xs">
@@ -130,11 +130,11 @@ export function NewAnnouncementCard({
 
           <button
             type="button"
-            onClick={onSaveShift}
+            onClick={onSendAnnouncement}
             className="inline-flex items-center gap-1.5 rounded-lg bg-brand-mint px-3.5 py-1.5 text-xs font-semibold text-brand-navy transition hover:bg-brand-mint-hover"
           >
             <Volume2 className="h-3.5 w-3.5" />
-            <span>Save shift</span>
+            <span>Send announcement</span>
           </button>
         </div>
 

@@ -44,7 +44,7 @@ export default function OverheadPagingPage() {
     showNotice(`Previewing voice (${priority}): "${textToSpeak}"`);
   };
 
-  const handleSaveShift = () => {
+  const handleSendAnnouncement = () => {
     const trimmed = message.trim();
     if (!trimmed) {
       showNotice('Enter or select an announcement message first.');
@@ -84,7 +84,7 @@ export default function OverheadPagingPage() {
             playAllZones={playAllZones}
             onPlayAllZonesChange={setPlayAllZones}
             onPreviewVoice={handlePreviewVoice}
-            onSaveShift={handleSaveShift}
+            onSendAnnouncement={handleSendAnnouncement}
           />
         </div>
 
