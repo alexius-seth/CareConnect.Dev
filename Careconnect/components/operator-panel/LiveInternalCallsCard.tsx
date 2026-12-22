@@ -1,21 +1,16 @@
 // components/operator-panel/LiveInternalCallsCard.tsx
-import { LiveInternalCall } from '@/types/careconnect';
+import { LiveInternalCall } from '@/types/operatorPanel';
+import { formatTimer } from '@/lib/formatTimer';
 
 interface LiveInternalCallsCardProps {
   calls: LiveInternalCall[];
-}
-
-function formatTimer(totalSeconds: number) {
-  const mins = Math.floor(totalSeconds / 60);
-  const secs = totalSeconds % 60;
-  return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
 export function LiveInternalCallsCard({ calls }: LiveInternalCallsCardProps) {
   return (
     <section className="flex h-36 flex-col rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
       <div className="mb-2 flex shrink-0 items-center justify-between gap-2">
-        <h2 className="text-sm font-bold text-[#1E3A5F]">Live internal calls</h2>
+        <h2 className="text-sm font-bold text-brand-navy">Live internal calls</h2>
         <span className="text-xs font-semibold text-slate-400 tabular-nums">
           ({calls.length})
         </span>
@@ -36,7 +31,7 @@ export function LiveInternalCallsCard({ calls }: LiveInternalCallsCardProps) {
                 <div className="flex min-w-0 items-start gap-2">
                   <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
                   <div className="min-w-0">
-                    <p className="truncate text-[11px] font-bold text-[#1E3A5F]">
+                    <p className="truncate text-[11px] font-bold text-brand-navy">
                       {call.from} → {call.to}
                     </p>
                     <p className="mt-0.5 text-[10px] text-slate-400">
@@ -45,7 +40,7 @@ export function LiveInternalCallsCard({ calls }: LiveInternalCallsCardProps) {
                   </div>
                 </div>
 
-                <span className="shrink-0 text-[11px] font-bold text-[#1E3A5F] tabular-nums">
+                <span className="shrink-0 text-[11px] font-bold text-brand-navy tabular-nums">
                   {formatTimer(call.elapsedSeconds)}
                 </span>
               </div>

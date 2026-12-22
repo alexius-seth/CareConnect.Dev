@@ -66,7 +66,7 @@ export function AddShiftModal({
         <div className="flex items-center justify-between gap-3">
           <h2
             id="add-shift-title"
-            className="text-base font-bold text-[#1E3A5F]"
+            className="text-base font-bold text-brand-navy"
           >
             Add on-call shift
           </h2>
@@ -74,7 +74,7 @@ export function AddShiftModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-[#1E3A5F]"
+            className="rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-brand-navy"
           >
             <X className="h-5 w-5" />
           </button>
@@ -94,7 +94,7 @@ export function AddShiftModal({
                 id="shift-dept"
                 value={departmentId}
                 onChange={(e) => setDepartmentId(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-[#1E3A5F] focus:border-[#4682B4] focus:outline-none focus:ring-1 focus:ring-[#4682B4]"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-brand-navy focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
               >
                 {departments.map((dept) => (
                   <option key={dept.id} value={dept.id}>
@@ -115,7 +115,7 @@ export function AddShiftModal({
                 id="shift-staff"
                 value={staffName}
                 onChange={(e) => setStaffName(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-[#1E3A5F] focus:border-[#4682B4] focus:outline-none focus:ring-1 focus:ring-[#4682B4]"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-brand-navy focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
               >
                 {staffOptions.map((staff) => (
                   <option key={staff.id} value={staff.name}>
@@ -142,7 +142,7 @@ export function AddShiftModal({
                 max={`${days[days.length - 1].key}T23:59`}
                 value={starts}
                 onChange={(e) => setStarts(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-[#1E3A5F] tabular-nums focus:border-[#4682B4] focus:outline-none focus:ring-1 focus:ring-[#4682B4]"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-brand-navy tabular-nums focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
               />
             </div>
 
@@ -160,7 +160,7 @@ export function AddShiftModal({
                 min={starts}
                 value={ends}
                 onChange={(e) => setEnds(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-[#1E3A5F] tabular-nums focus:border-[#4682B4] focus:outline-none focus:ring-1 focus:ring-[#4682B4]"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-brand-navy tabular-nums focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
               />
             </div>
           </div>
@@ -178,7 +178,7 @@ export function AddShiftModal({
               value={label}
               onChange={(e) => setLabel(e.target.value)}
               placeholder="On call"
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-[#1E3A5F] focus:border-[#4682B4] focus:outline-none focus:ring-1 focus:ring-[#4682B4]"
+              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-brand-navy focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
             />
           </div>
 
@@ -187,13 +187,13 @@ export function AddShiftModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-slate-50"
+              className="rounded-lg border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-brand-navy transition hover:bg-slate-50"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#9EE0B8] px-4 py-1.5 text-xs font-bold text-[#1E3A5F] shadow-2xs transition hover:bg-[#89d6a7]"
+              className="rounded-lg bg-brand-mint px-4 py-1.5 text-xs font-bold text-brand-navy shadow-2xs transition hover:bg-brand-mint-hover"
             >
               Save shift
             </button>

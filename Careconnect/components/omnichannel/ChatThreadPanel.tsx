@@ -12,7 +12,7 @@ import {
   UserCircle2,
   Video,
 } from 'lucide-react';
-import { InboxThread } from '@/types/careconnect';
+import { InboxThread } from '@/types/omnichannel';
 
 interface ChatThreadPanelProps {
   thread: InboxThread | null;
@@ -45,13 +45,13 @@ export function ChatThreadPanel({
       {/* Chat Header */}
       <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-4 py-3">
         <div className="flex items-center gap-2.5">
-          <UserCircle2 className="h-8 w-8 stroke-[1.3] text-[#1E3A5F]" />
-          <p className="text-xs font-bold text-[#1E3A5F]">
+          <UserCircle2 className="h-8 w-8 stroke-[1.3] text-brand-navy" />
+          <p className="text-xs font-bold text-brand-navy">
             {thread.contactName}
           </p>
         </div>
 
-        <div className="flex items-center gap-3 text-[#1E3A5F]">
+        <div className="flex items-center gap-3 text-brand-navy">
           <button
             type="button"
             aria-label="Start video call"
@@ -88,8 +88,8 @@ export function ChatThreadPanel({
               <div
                 className={`max-w-[75%] rounded-lg px-3 py-2 text-[11px] leading-relaxed whitespace-pre-line ${
                   isAgent
-                    ? 'bg-[#4682B4] text-white'
-                    : 'border border-slate-200/80 bg-white text-[#1E3A5F]'
+                    ? 'bg-brand-blue text-white'
+                    : 'border border-slate-200/80 bg-white text-brand-navy'
                 }`}
               >
                 <span>{msg.text}</span>
@@ -116,14 +116,14 @@ export function ChatThreadPanel({
           <button
             type="button"
             aria-label="Attach file"
-            className="text-slate-500 transition hover:text-[#1E3A5F]"
+            className="text-slate-500 transition hover:text-brand-navy"
           >
             <Paperclip className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
             aria-label="Record voice note"
-            className="text-slate-500 transition hover:text-[#1E3A5F]"
+            className="text-slate-500 transition hover:text-brand-navy"
           >
             <Mic className="h-3.5 w-3.5" />
           </button>
@@ -132,12 +132,12 @@ export function ChatThreadPanel({
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Type a message"
-            className="min-w-0 flex-1 bg-transparent text-xs text-[#1E3A5F] placeholder:text-slate-400 focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent text-xs text-brand-navy placeholder:text-slate-400 focus:outline-none"
           />
           <button
             type="submit"
             aria-label="Send message"
-            className="text-slate-600 transition hover:text-[#4682B4]"
+            className="text-slate-600 transition hover:text-brand-blue"
           >
             <Send className="h-3.5 w-3.5" />
           </button>

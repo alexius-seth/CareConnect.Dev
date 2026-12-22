@@ -6,11 +6,7 @@ import {
   INITIAL_NURSE_REQUESTS,
   INITIAL_WARD_ROOMS,
 } from '@/data/mockNurseCall';
-import {
-  NurseCallRequest,
-  WardName,
-  WardRoom,
-} from '@/types/careconnect';
+import { NurseCallRequest, WardName, WardRoom } from '@/types/nurseCall';
 import { WardTabs } from '@/components/nurse-call/WardTabs';
 import { OpenRequestsCard } from '@/components/nurse-call/OpenRequestsCard';
 import { WardMapCard } from '@/components/nurse-call/WardMapCard';

@@ -3,18 +3,12 @@
 
 import { useEffect, useState } from 'react';
 import { MoreVertical, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { formatTimer } from '@/lib/formatTimer';
 
 interface RecordingAudioPlayerProps {
   durationSeconds: number;
   lengthLabel: string;
   onDownload?: () => void;
-}
-
-function formatClock(sec: number) {
-  const clamped = Math.max(0, Math.floor(sec));
-  const mins = Math.floor(clamped / 60);
-  const rem = clamped % 60;
-  return `${mins}:${rem.toString().padStart(2, '0')}`;
 }
 
 export function RecordingAudioPlayer({
@@ -60,7 +54,7 @@ export function RecordingAudioPlayer({
       </button>
 
       <span className="shrink-0 text-[10px] font-medium tabular-nums">
-        {formatClock(elapsed)} / {lengthLabel}
+        {formatTimer(elapsed)} / {lengthLabel}
       </span>
 
       <div className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/30">
@@ -93,7 +87,7 @@ export function RecordingAudioPlayer({
       </button>
 
       {menuOpen && (
-        <div className="absolute top-9 right-1 z-20 w-32 rounded-lg border border-slate-200 bg-white py-1 text-left text-xs text-[#1E3A5F] shadow-lg">
+        <div className="absolute top-9 right-1 z-20 w-32 rounded-lg border border-slate-200 bg-white py-1 text-left text-xs text-brand-navy shadow-lg">
           <button
             type="button"
             onClick={() => {

@@ -1,5 +1,5 @@
 // components/contact-center/QueueCardsGrid.tsx
-import { ContactCenterQueue } from '@/types/careconnect';
+import { ContactCenterQueue } from '@/types/contactCenter';
 
 interface QueueCardsGridProps {
   queues: ContactCenterQueue[];
@@ -18,7 +18,7 @@ export function QueueCardsGrid({ queues }: QueueCardsGridProps) {
         >
           {/* Card Header */}
           <div>
-            <h2 className="text-sm font-bold text-[#1E3A5F]">{queue.name}</h2>
+            <h2 className="text-sm font-bold text-brand-navy">{queue.name}</h2>
             <p className="mt-0.5 text-[10px] font-medium text-slate-400">
               Queue {queue.queueNumber} · {queue.slaLabel}
               {queue.isPriority ? ' · priority' : ''}
@@ -28,13 +28,13 @@ export function QueueCardsGrid({ queues }: QueueCardsGridProps) {
           {/* 4-Column KPI Row */}
           <div className="my-4 grid grid-cols-4 gap-2 text-center">
             <div>
-              <p className="text-lg font-bold text-[#1E3A5F] tabular-nums">
+              <p className="text-lg font-bold text-brand-navy tabular-nums">
                 {queue.waiting}
               </p>
               <p className="text-[10px] font-medium text-slate-500">Waiting</p>
             </div>
             <div>
-              <p className="text-lg font-bold text-[#1E3A5F] tabular-nums">
+              <p className="text-lg font-bold text-brand-navy tabular-nums">
                 {queue.offeredToday}
               </p>
               <p className="text-[10px] font-medium text-slate-500">
@@ -42,13 +42,13 @@ export function QueueCardsGrid({ queues }: QueueCardsGridProps) {
               </p>
             </div>
             <div>
-              <p className="text-lg font-bold text-[#1E3A5F] tabular-nums">
+              <p className="text-lg font-bold text-brand-navy tabular-nums">
                 {queue.avgWait}
               </p>
               <p className="text-[10px] font-medium text-slate-500">Avg wait</p>
             </div>
             <div>
-              <p className="text-lg font-bold text-[#1E3A5F] tabular-nums">
+              <p className="text-lg font-bold text-brand-navy tabular-nums">
                 {queue.inSla}
               </p>
               <p className="text-[10px] font-medium text-slate-500">In SLA</p>

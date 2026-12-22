@@ -2,7 +2,7 @@
 'use client';
 
 import { Download, Upload, UserPlus } from 'lucide-react';
-import { DirectoryTab } from '@/types/careconnect';
+import { DirectoryTab } from '@/types/directory';
 
 interface DirectoryToolbarProps {
   activeTab: DirectoryTab;
@@ -41,7 +41,7 @@ export function DirectoryToolbar({
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search..."
-          className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs text-[#1E3A5F] shadow-2xs placeholder:text-slate-400 focus:border-[#4682B4] focus:outline-none sm:w-64"
+          className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs text-brand-navy shadow-2xs placeholder:text-slate-400 focus:border-brand-blue focus:outline-none sm:w-64"
         />
       </div>
 
@@ -57,8 +57,8 @@ export function DirectoryToolbar({
                 onClick={() => onTabChange(tab.id)}
                 className={`shrink-0 border-b-2 pb-2 text-xs transition ${
                   isActive
-                    ? 'border-[#1E3A5F] font-semibold text-[#1E3A5F]'
-                    : 'border-transparent font-medium text-slate-500 hover:text-[#1E3A5F]'
+                    ? 'border-brand-navy font-semibold text-brand-navy'
+                    : 'border-transparent font-medium text-slate-500 hover:text-brand-navy'
                 }`}
               >
                 {tab.label}
@@ -72,7 +72,7 @@ export function DirectoryToolbar({
             <button
               type="button"
               onClick={onImport}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-brand-navy transition hover:bg-slate-50"
             >
               <Download className="h-3.5 w-3.5" />
               <span>Import</span>
@@ -80,7 +80,7 @@ export function DirectoryToolbar({
             <button
               type="button"
               onClick={onExport}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-brand-navy transition hover:bg-slate-50"
             >
               <Upload className="h-3.5 w-3.5" />
               <span>Export</span>
@@ -88,7 +88,7 @@ export function DirectoryToolbar({
             <button
               type="button"
               onClick={onAddContact}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#9EE0B8] px-3 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-[#8AD6A8]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-brand-mint px-3 py-1.5 text-xs font-semibold text-brand-navy transition hover:bg-brand-mint-hover"
             >
               <UserPlus className="h-3.5 w-3.5" />
               <span>Contact</span>

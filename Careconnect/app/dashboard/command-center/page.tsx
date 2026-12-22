@@ -9,7 +9,7 @@ import {
   ON_CALL_NOW,
   TRAFFIC_24H,
 } from '@/data/mockCommandCenter';
-import { EmergencyCode, NurseCallItem } from '@/types/careconnect';
+import { EmergencyCode, NurseCallItem } from '@/types/commandCenter';
 import { KpiStrip } from '@/components/command-center/KpiStrip';
 import { EmergencyCodesCard } from '@/components/command-center/EmergencyCodesCard';
 import { NurseCallsCard } from '@/components/command-center/NurseCallsCard';

@@ -1,4 +1,4 @@
-import { HourlyTrafficPoint } from '@/types/careconnect';
+import { HourlyTrafficPoint } from '@/types/commandCenter';
 
 interface CallTrafficChartProps {
   data: HourlyTrafficPoint[];
@@ -11,7 +11,7 @@ export function CallTrafficChart({ data }: CallTrafficChartProps) {
   return (
     <section className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
       <div className="mb-3 flex items-baseline justify-between gap-2">
-        <h2 className="text-base font-bold text-[#1E3A5F]">
+        <h2 className="text-base font-bold text-brand-navy">
           Call traffic · last 24 hours
         </h2>
         <span className="text-[11px] font-medium text-slate-400">
@@ -44,13 +44,13 @@ export function CallTrafficChart({ data }: CallTrafficChartProps) {
                   {pt.inbound > 0 && (
                     <div
                       style={{ height: `${inboundPct}%` }}
-                      className="w-full rounded-t-[2px] bg-[#9EE0B8]"
+                      className="w-full rounded-t-[2px] bg-brand-mint"
                     />
                   )}
                   {pt.internal > 0 && (
                     <div
                       style={{ height: `${internalPct}%` }}
-                      className={`w-full bg-[#4682B4] ${
+                      className={`w-full bg-brand-blue ${
                         pt.inbound === 0 ? 'rounded-t-[2px]' : ''
                       }`}
                     />
@@ -74,11 +74,11 @@ export function CallTrafficChart({ data }: CallTrafficChartProps) {
       {/* Legend */}
       <div className="mt-2 flex items-center gap-4 text-[11px] font-medium text-slate-500">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-[2px] bg-[#4682B4]" />
+          <span className="h-2.5 w-2.5 rounded-[2px] bg-brand-blue" />
           Internal
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-[2px] bg-[#9EE0B8]" />
+          <span className="h-2.5 w-2.5 rounded-[2px] bg-brand-mint" />
           Inbound (PSTN/IVR)
         </span>
       </div>

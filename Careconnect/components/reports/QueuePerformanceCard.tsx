@@ -1,5 +1,5 @@
 // components/reports/QueuePerformanceCard.tsx
-import { QueuePerformanceRow } from '@/types/careconnect';
+import { QueuePerformanceRow } from '@/types/reports';
 
 interface QueuePerformanceCardProps {
   rows: QueuePerformanceRow[];
@@ -14,7 +14,7 @@ function getSlaBadgeClass(sla: number) {
 export function QueuePerformanceCard({ rows }: QueuePerformanceCardProps) {
   return (
     <section className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
-      <h2 className="mb-3 text-sm font-bold text-[#1E3A5F]">
+      <h2 className="mb-3 text-sm font-bold text-brand-navy">
         Queue performance · 7 days
       </h2>
 
@@ -39,7 +39,7 @@ export function QueuePerformanceCard({ rows }: QueuePerformanceCardProps) {
                     <span
                       className={`h-2 w-2 rounded-full ${row.dotColorClass}`}
                     />
-                    <span className="font-semibold text-[#1E3A5F]">
+                    <span className="font-semibold text-brand-navy">
                       {row.name}
                     </span>
                     <span className="text-[11px] text-slate-400">

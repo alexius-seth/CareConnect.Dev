@@ -2,7 +2,7 @@
 'use client';
 
 import { Play } from 'lucide-react';
-import { RecentPageItem } from '@/types/careconnect';
+import { RecentPageItem } from '@/types/overheadPaging';
 
 interface RecentPagesCardProps {
   pages: RecentPageItem[];
@@ -12,7 +12,7 @@ interface RecentPagesCardProps {
 export function RecentPagesCard({ pages, onPlayPage }: RecentPagesCardProps) {
   return (
     <section className="flex h-[24rem] flex-col rounded-xl border border-slate-200/80 bg-white p-5 shadow-2xs">
-      <h2 className="mb-3 shrink-0 text-base font-bold text-[#1E3A5F]">
+      <h2 className="mb-3 shrink-0 text-base font-bold text-brand-navy">
         Recent pages
       </h2>
 
@@ -37,7 +37,7 @@ export function RecentPagesCard({ pages, onPlayPage }: RecentPagesCardProps) {
                   </span>
 
                   <div className="min-w-0">
-                    <p className="text-xs leading-snug font-semibold text-[#1E3A5F]">
+                    <p className="text-xs leading-snug font-semibold text-brand-navy">
                       {item.message}
                     </p>
                     <p className="mt-0.5 text-[10px] text-slate-400">
@@ -50,7 +50,7 @@ export function RecentPagesCard({ pages, onPlayPage }: RecentPagesCardProps) {
                   type="button"
                   onClick={() => onPlayPage(item)}
                   aria-label={`Play page: ${item.message}`}
-                  className="shrink-0 rounded-full p-1.5 text-[#1E3A5F] transition hover:bg-slate-100"
+                  className="shrink-0 rounded-full p-1.5 text-brand-navy transition hover:bg-slate-100"
                 >
                   <Play className="h-4 w-4 stroke-[1.75]" />
                 </button>

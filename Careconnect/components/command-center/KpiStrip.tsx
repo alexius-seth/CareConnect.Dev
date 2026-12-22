@@ -1,4 +1,4 @@
-import { KpiMetric } from '@/types/careconnect';
+import { KpiMetric } from '@/types/commandCenter';
 
 interface KpiStripProps {
   metrics: KpiMetric[];
@@ -18,7 +18,7 @@ export function KpiStrip({ metrics }: KpiStripProps) {
           <p className="text-[11px] font-medium text-slate-500">
             {metric.label}
           </p>
-          <p className="mt-1 text-2xl font-bold tracking-tight text-[#1E3A5F] tabular-nums sm:text-[26px]">
+          <p className="mt-1 text-2xl font-bold tracking-tight text-brand-navy tabular-nums sm:text-[26px]">
             {metric.value}
           </p>
         </div>

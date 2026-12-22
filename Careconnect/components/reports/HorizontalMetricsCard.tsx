@@ -1,5 +1,5 @@
 // components/reports/HorizontalMetricsCard.tsx
-import { HorizontalMetricBar } from '@/types/careconnect';
+import { HorizontalMetricBar } from '@/types/reports';
 
 interface HorizontalMetricsCardProps {
   title: string;
@@ -14,7 +14,7 @@ export function HorizontalMetricsCard({
 }: HorizontalMetricsCardProps) {
   return (
     <section className="flex h-72 flex-col rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
-      <h2 className="mb-3 shrink-0 text-sm font-bold text-[#1E3A5F]">{title}</h2>
+      <h2 className="mb-3 shrink-0 text-sm font-bold text-brand-navy">{title}</h2>
 
       <div className="card-scroll flex-1 space-y-2.5 overflow-y-auto pr-1">
         {items.map((item) => {

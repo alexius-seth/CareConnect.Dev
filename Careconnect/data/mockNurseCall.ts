@@ -1,9 +1,5 @@
 // data/mockNurseCall.ts
-import {
-  NurseCallRequest,
-  WardName,
-  WardRoom,
-} from '@/types/careconnect';
+import { NurseCallRequest, WardName, WardRoom } from '@/types/nurseCall';
 
 export const WARD_TABS: ('All wards' | WardName)[] = [
   'All wards',

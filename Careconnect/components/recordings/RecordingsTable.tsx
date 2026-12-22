@@ -2,7 +2,7 @@
 'use client';
 
 import { Trash2 } from 'lucide-react';
-import { CallRecordingItem } from '@/types/careconnect';
+import { CallRecordingItem } from '@/types/recordings';
 import { RecordingAudioPlayer } from './RecordingAudioPlayer';
 
 interface RecordingsTableProps {
@@ -37,11 +37,11 @@ export function RecordingsTable({
                 <td className="px-3 py-3 whitespace-nowrap text-slate-700 tabular-nums">
                   {item.when}
                 </td>
-                <td className="px-3 py-3 font-bold text-[#1E3A5F]">
+                <td className="px-3 py-3 font-bold text-brand-navy">
                   {item.call}
                 </td>
                 <td className="px-3 py-3 text-slate-700">{item.type}</td>
-                <td className="px-3 py-3 font-bold text-[#1E3A5F] tabular-nums">
+                <td className="px-3 py-3 font-bold text-brand-navy tabular-nums">
                   {item.length}
                 </td>
                 <td className="px-3 py-3">
@@ -51,7 +51,7 @@ export function RecordingsTable({
                     onDownload={() => onDownload(item)}
                   />
                 </td>
-                <td className="px-3 py-3 font-bold text-[#1E3A5F]">
+                <td className="px-3 py-3 font-bold text-brand-navy">
                   {item.by}
                 </td>
                 <td className="px-3 py-3 text-right">

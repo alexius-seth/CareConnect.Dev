@@ -3,7 +3,7 @@ import {
   ContactCenterQueue,
   IvrMenuOption,
   WaitingCallerItem,
-} from '@/types/careconnect';
+} from '@/types/contactCenter';
 
 export const CONTACT_CENTER_QUEUES: ContactCenterQueue[] = [
   {

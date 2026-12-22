@@ -5,7 +5,7 @@ import {
   QueuePerformanceRow,
   ReportKpiItem,
   StackedBarPoint,
-} from '@/types/careconnect';
+} from '@/types/reports';
 
 export const REPORT_KPIS: ReportKpiItem[] = [
   { id: 'kpi-calls', label: 'Calls today', value: '21', sublabel: '86% answered' },
@@ -65,7 +65,7 @@ export const NURSE_RESPONSE_BY_WARD: HorizontalMetricBar[] = [
 ];
 
 export const EMERGENCY_CODES_30D: HorizontalMetricBar[] = [
-  { id: 'ec-1', label: 'Code Blue', value: 8, maxValue: 10, displayValue: '8', barColorClass: 'bg-[#4682B4]' },
+  { id: 'ec-1', label: 'Code Blue', value: 8, maxValue: 10, displayValue: '8', barColorClass: 'bg-brand-blue' },
   { id: 'ec-2', label: 'Code Red', value: 8, maxValue: 10, displayValue: '8', barColorClass: 'bg-red-600' },
   { id: 'ec-3', label: 'Code Silver', value: 8, maxValue: 10, displayValue: '8', barColorClass: 'bg-slate-400' },
   { id: 'ec-4', label: 'Code White', value: 4, maxValue: 10, displayValue: '4', barColorClass: 'bg-slate-200' },

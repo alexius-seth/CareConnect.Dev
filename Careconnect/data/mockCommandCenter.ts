@@ -5,7 +5,7 @@ import {
   CallQueueRow,
   OnCallDepartment,
   HourlyTrafficPoint,
-} from '@/types/careconnect';
+} from '@/types/commandCenter';
 
 export const INITIAL_KPIS: KpiMetric[] = [
   { id: 'waiting', label: 'Callers waiting', value: 0 },

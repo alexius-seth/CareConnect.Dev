@@ -3,17 +3,11 @@
 import { useEffect, useState } from 'react';
 import { ActiveEmergencyCode } from '@/types/emergency';
 import { EMERGENCY_CODE_MAP } from '@/data/emergencyCodes';
+import { formatTimer } from '@/lib/formatTimer';
 
 interface ActiveCodesListProps {
   activeCodes: ActiveEmergencyCode[];
   onAllClear: (id: string, elapsedFormatted: string) => void;
-}
-
-function formatElapsed(ms: number): string {
-  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
-  const minutes = Math.floor(totalSeconds / 60);
-  const seconds = totalSeconds % 60;
-  return `${minutes}:${seconds.toString().padStart(2, '0')}`;
 }
 
 export function ActiveCodesList({
@@ -40,14 +34,14 @@ export function ActiveCodesList({
       <div className="mb-3 flex items-center justify-between gap-2">
         <h2
           id="active-codes-heading"
-          className="text-sm font-bold text-[#1E3A5F]"
+          className="text-sm font-bold text-brand-navy"
         >
           Active codes
         </h2>
 
         <span
           className={`inline-flex items-center rounded-md px-2.5 py-1 text-[11px] font-bold text-white ${
-            activeCodes.length > 0 ? 'bg-[#C42B2B]' : 'bg-emerald-600'
+            activeCodes.length > 0 ? 'bg-alert' : 'bg-emerald-600'
           }`}
         >
           {activeCodes.length} Active
@@ -62,7 +56,7 @@ export function ActiveCodesList({
         <div className="card-scroll max-h-56 divide-y divide-slate-100 overflow-y-auto pr-1">
           {activeCodes.map((item) => {
             const def = EMERGENCY_CODE_MAP[item.codeKey];
-            const elapsed = now !== null ? formatElapsed(now - item.calledAt) : '0:00';
+            const elapsed = now !== null ? formatTimer((now - item.calledAt) / 1000) : '0:00';
 
             return (
               <div
@@ -80,7 +74,7 @@ export function ActiveCodesList({
                       <span className={`text-xs font-bold ${def.labelColor}`}>
                         {def.label}
                       </span>
-                      <span className="text-[11px] font-bold text-[#1E3A5F]">
+                      <span className="text-[11px] font-bold text-brand-navy">
                         {item.location} · {item.department}
                       </span>
                     </div>
@@ -97,7 +91,7 @@ export function ActiveCodesList({
                 {/* Right: Timer + Status pill + All clear button */}
                 <div className="flex shrink-0 items-center justify-between gap-6 pl-4 sm:justify-end sm:pl-0">
                   <span
-                    className="text-xs font-bold text-[#C42B2B] tabular-nums"
+                    className="text-xs font-bold text-alert tabular-nums"
                     aria-label={`Elapsed time ${elapsed}`}
                   >
                     {elapsed}
@@ -110,7 +104,7 @@ export function ActiveCodesList({
                     <button
                       type="button"
                       onClick={() => onAllClear(item.id, elapsed)}
-                      className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-[#1E3A5F] shadow-2xs transition hover:bg-slate-50"
+                      className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-brand-navy shadow-2xs transition hover:bg-slate-50"
                     >
                       All clear
                     </button>

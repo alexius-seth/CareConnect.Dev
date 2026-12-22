@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CallQueueRow } from '@/types/careconnect';
+import { CallQueueRow } from '@/types/commandCenter';
 
 interface CallQueuesCardProps {
   queues: CallQueueRow[];
@@ -9,10 +9,10 @@ export function CallQueuesCard({ queues }: CallQueuesCardProps) {
   return (
     <section className="flex h-64 flex-col rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
       <div className="mb-3 flex shrink-0 items-center justify-between gap-2">
-        <h2 className="text-base font-bold text-[#1E3A5F]">Call queues</h2>
+        <h2 className="text-base font-bold text-brand-navy">Call queues</h2>
         <Link
           href="/dashboard/contact-center"
-          className="rounded-lg bg-[#9EE0B8] px-3 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-[#8AD6A8]"
+          className="rounded-lg bg-brand-mint px-3 py-1.5 text-xs font-semibold text-brand-navy transition hover:bg-brand-mint-hover"
         >
           Contact center
         </Link>
@@ -42,7 +42,7 @@ export function CallQueuesCard({ queues }: CallQueuesCardProps) {
                         className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${q.dotColor}`}
                       />
                       <div>
-                        <p className="font-semibold text-[#1E3A5F]">{q.name}</p>
+                        <p className="font-semibold text-brand-navy">{q.name}</p>
                         <p className="text-[10px] text-slate-400 tabular-nums">
                           {q.extension}
                         </p>
@@ -55,7 +55,7 @@ export function CallQueuesCard({ queues }: CallQueuesCardProps) {
                   <td className="py-2 text-right font-medium text-slate-600 tabular-nums">
                     {q.agents}
                   </td>
-                  <td className="py-2 pl-2 text-right font-bold text-[#1E3A5F] tabular-nums">
+                  <td className="py-2 pl-2 text-right font-bold text-brand-navy tabular-nums">
                     {q.sla}
                   </td>
                 </tr>

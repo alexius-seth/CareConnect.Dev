@@ -3,7 +3,7 @@
 
 import { ChevronDown, Search } from 'lucide-react';
 import { PRESENCE_LEGEND } from '@/data/mockOperatorPanel';
-import { PresenceStatus } from '@/types/careconnect';
+import { PresenceStatus } from '@/types/operatorPanel';
 
 interface OperatorFilterBarProps {
   searchQuery: string;
@@ -37,8 +37,8 @@ export function OperatorFilterBar({
               onClick={() => onStatusToggle(item.status)}
               className={`inline-flex items-center gap-1.5 rounded-md px-1 py-0.5 transition ${
                 isSelected
-                  ? 'bg-white font-bold text-[#1E3A5F] ring-1 ring-slate-300'
-                  : 'hover:text-[#1E3A5F]'
+                  ? 'bg-white font-bold text-brand-navy ring-1 ring-slate-300'
+                  : 'hover:text-brand-navy'
               }`}
             >
               <span className={`h-2 w-2 rounded-full ${item.dotClass}`} />
@@ -57,7 +57,7 @@ export function OperatorFilterBar({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search name, ext, role..."
-            className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-[#1E3A5F] placeholder:text-slate-400 focus:border-[#4682B4] focus:outline-none"
+            className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-brand-navy placeholder:text-slate-400 focus:border-brand-blue focus:outline-none"
           />
         </div>
 
@@ -66,7 +66,7 @@ export function OperatorFilterBar({
             value={selectedDepartment}
             onChange={(e) => onDepartmentChange(e.target.value)}
             aria-label="Filter by department"
-            className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-1.5 pr-8 pl-3 text-xs font-medium text-slate-700 focus:border-[#4682B4] focus:outline-none"
+            className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-1.5 pr-8 pl-3 text-xs font-medium text-slate-700 focus:border-brand-blue focus:outline-none"
           >
             <option value="All">All departments</option>
             {departments.map((dept) => (

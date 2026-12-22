@@ -3,7 +3,7 @@
 
 import { useMemo, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { CallDetailRecord } from '@/types/careconnect';
+import { CallDetailRecord } from '@/types/reports';
 
 interface CallDetailsRecordsCardProps {
   records: CallDetailRecord[];
@@ -47,7 +47,7 @@ export function CallDetailsRecordsCard({
   return (
     <section className="flex h-[26rem] flex-col rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
       <div className="mb-3 flex shrink-0 items-center justify-between">
-        <h2 className="text-sm font-bold text-[#1E3A5F]">
+        <h2 className="text-sm font-bold text-brand-navy">
           Call details records
         </h2>
         <span className="text-[11px] font-medium text-slate-400 tabular-nums">
@@ -62,7 +62,7 @@ export function CallDetailsRecordsCard({
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Name, number, ext"
-          className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-[#1E3A5F] placeholder:text-slate-400 focus:border-[#4682B4] focus:outline-none"
+          className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-brand-navy placeholder:text-slate-400 focus:border-brand-blue focus:outline-none"
         />
 
         <div className="relative">
@@ -70,7 +70,7 @@ export function CallDetailsRecordsCard({
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
             aria-label="Filter by call type"
-            className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-1.5 pr-8 pl-3 text-xs text-[#1E3A5F] focus:border-[#4682B4] focus:outline-none"
+            className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-1.5 pr-8 pl-3 text-xs text-brand-navy focus:border-brand-blue focus:outline-none"
           >
             <option value="All">All</option>
             <option value="Inbound">Inbound</option>
@@ -84,7 +84,7 @@ export function CallDetailsRecordsCard({
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             aria-label="Filter by call status"
-            className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-1.5 pr-8 pl-3 text-xs text-[#1E3A5F] focus:border-[#4682B4] focus:outline-none"
+            className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-1.5 pr-8 pl-3 text-xs text-brand-navy focus:border-brand-blue focus:outline-none"
           >
             <option value="All">All</option>
             <option value="ANSWERED">Answered</option>
@@ -99,7 +99,7 @@ export function CallDetailsRecordsCard({
             value={periodFilter}
             onChange={(e) => setPeriodFilter(e.target.value)}
             aria-label="Filter by period"
-            className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-1.5 pr-8 pl-3 text-xs text-[#1E3A5F] focus:border-[#4682B4] focus:outline-none"
+            className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-1.5 pr-8 pl-3 text-xs text-brand-navy focus:border-brand-blue focus:outline-none"
           >
             <option value="Today">Today</option>
             <option value="7 days">7 days</option>
@@ -110,7 +110,7 @@ export function CallDetailsRecordsCard({
 
         <button
           type="button"
-          className="rounded-lg bg-[#9EE0B8] px-4 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-[#8AD6A8]"
+          className="rounded-lg bg-brand-mint px-4 py-1.5 text-xs font-semibold text-brand-navy transition hover:bg-brand-mint-hover"
         >
           Apply
         </button>
@@ -142,11 +142,11 @@ export function CallDetailsRecordsCard({
                     {rec.type}
                   </span>
                 </td>
-                <td className="px-3 py-2.5 font-medium text-[#1E3A5F] tabular-nums">
+                <td className="px-3 py-2.5 font-medium text-brand-navy tabular-nums">
                   {rec.from}
                 </td>
                 <td className="px-3 py-2.5 leading-tight">
-                  <p className="font-medium text-[#1E3A5F]">{rec.toName}</p>
+                  <p className="font-medium text-brand-navy">{rec.toName}</p>
                   {rec.toSub && (
                     <p className="text-[10px] text-slate-400">{rec.toSub}</p>
                   )}

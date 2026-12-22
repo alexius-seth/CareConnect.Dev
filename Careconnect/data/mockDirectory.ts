@@ -4,7 +4,7 @@ import {
   DirectoryDepartmentRow,
   DirectoryStaffMember,
   ExternalContactItem,
-} from '@/types/careconnect';
+} from '@/types/directory';
 
 export const DIRECTORY_STAFF_TOTAL_COUNT = 36;
 

@@ -35,7 +35,7 @@ export function CodeCallGrid({ onCallCode }: CodeCallGridProps) {
       >
         <h2
           id="call-code-heading"
-          className="mb-4 text-sm font-bold text-[#1E3A5F]"
+          className="mb-4 text-sm font-bold text-brand-navy"
         >
           Call a code
         </h2>
@@ -46,7 +46,7 @@ export function CodeCallGrid({ onCallCode }: CodeCallGridProps) {
               key={code.key}
               type="button"
               onClick={() => setSelectedCode(code.key)}
-              className={`group flex min-h-[88px] flex-col items-start justify-start rounded-xl p-3.5 text-left transition focus:outline-none focus:ring-2 focus:ring-[#4682B4] focus:ring-offset-2 active:scale-[0.99] ${code.cardBg} ${code.cardBorder ?? ''}`}
+              className={`group flex min-h-[88px] flex-col items-start justify-start rounded-xl p-3.5 text-left transition focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 active:scale-[0.99] ${code.cardBg} ${code.cardBorder ?? ''}`}
             >
               <span className={`text-[14px] font-bold ${code.cardText}`}>
                 {code.label}
@@ -78,7 +78,7 @@ export function CodeCallGrid({ onCallCode }: CodeCallGridProps) {
                 <div>
                   <h3
                     id="broadcast-modal-title"
-                    className="text-base font-bold text-[#1E3A5F]"
+                    className="text-base font-bold text-brand-navy"
                   >
                     Broadcast {activeDef.label}
                   </h3>
@@ -99,7 +99,7 @@ export function CodeCallGrid({ onCallCode }: CodeCallGridProps) {
               <div>
                 <label
                   htmlFor="code-location"
-                  className="mb-1 block text-xs font-semibold text-[#1E3A5F]"
+                  className="mb-1 block text-xs font-semibold text-brand-navy"
                 >
                   Exact Location / Room
                 </label>
@@ -111,14 +111,14 @@ export function CodeCallGrid({ onCallCode }: CodeCallGridProps) {
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="e.g., Room 402 or Main Lobby"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#4682B4] focus:outline-none focus:ring-1 focus:ring-[#4682B4]"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="code-department"
-                  className="mb-1 block text-xs font-semibold text-[#1E3A5F]"
+                  className="mb-1 block text-xs font-semibold text-brand-navy"
                 >
                   Department / Ward
                 </label>
@@ -126,7 +126,7 @@ export function CodeCallGrid({ onCallCode }: CodeCallGridProps) {
                   id="code-department"
                   value={department}
                   onChange={(e) => setDepartment(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#4682B4] focus:outline-none focus:ring-1 focus:ring-[#4682B4]"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
                 >
                   <option value="Emergency Room">Emergency Room</option>
                   <option value="Intensive Care Unit">Intensive Care Unit</option>
@@ -147,7 +147,7 @@ export function CodeCallGrid({ onCallCode }: CodeCallGridProps) {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#C42B2B] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#AE2525]"
+                  className="rounded-lg bg-alert px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-alert-hover"
                 >
                   Trigger Broadcast
                 </button>

@@ -2,7 +2,7 @@
 'use client';
 
 import { Phone, Trash2 } from 'lucide-react';
-import { ExternalContactItem } from '@/types/careconnect';
+import { ExternalContactItem } from '@/types/directory';
 
 interface ExternalContactsTableProps {
   contacts: ExternalContactItem[];
@@ -34,7 +34,7 @@ export function ExternalContactsTable({
           <tbody className="divide-y divide-slate-100 text-xs">
             {contacts.map((contact) => (
               <tr key={contact.id} className="hover:bg-slate-50/60">
-                <td className="px-3 py-3 font-bold text-[#1E3A5F]">
+                <td className="px-3 py-3 font-bold text-brand-navy">
                   <span className="inline-flex items-center gap-2">
                     <span>{contact.name}</span>
                     {contact.vip && (
@@ -57,7 +57,7 @@ export function ExternalContactsTable({
                     <button
                       type="button"
                       onClick={() => onCall(contact)}
-                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1E3A5F] transition hover:bg-slate-50"
+                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-brand-navy transition hover:bg-slate-50"
                     >
                       <Phone className="h-3 w-3 text-slate-500" />
                       <span>Call</span>
@@ -65,7 +65,7 @@ export function ExternalContactsTable({
                     <button
                       type="button"
                       onClick={() => onEdit(contact)}
-                      className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1E3A5F] transition hover:bg-slate-50"
+                      className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-brand-navy transition hover:bg-slate-50"
                     >
                       Edit
                     </button>

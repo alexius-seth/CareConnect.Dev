@@ -1,5 +1,5 @@
 // components/reports/StackedBarChartCard.tsx
-import { StackedBarPoint } from '@/types/careconnect';
+import { StackedBarPoint } from '@/types/reports';
 
 interface StackedBarChartCardProps {
   title: string;
@@ -26,7 +26,7 @@ export function StackedBarChartCard({
 
   return (
     <section className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
-      <h2 className="mb-3 text-sm font-bold text-[#1E3A5F]">{title}</h2>
+      <h2 className="mb-3 text-sm font-bold text-brand-navy">{title}</h2>
 
       <div className="relative h-36 pt-2">
         {/* Horizontal Gridlines */}

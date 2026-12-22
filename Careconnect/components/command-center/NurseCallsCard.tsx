@@ -1,18 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { NurseCallItem } from '@/types/careconnect';
+import { NurseCallItem } from '@/types/commandCenter';
+import { formatTimer } from '@/lib/formatTimer';
 
 interface NurseCallsCardProps {
   calls: NurseCallItem[];
   onAccept: (id: string) => void;
   onDone: (id: string) => void;
-}
-
-function formatTimer(totalSeconds: number) {
-  const mins = Math.floor(totalSeconds / 60);
-  const secs = totalSeconds % 60;
-  return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
 export function NurseCallsCard({
@@ -23,10 +18,10 @@ export function NurseCallsCard({
   return (
     <section className="flex h-60 flex-col rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
       <div className="mb-3 flex shrink-0 items-center justify-between gap-2">
-        <h2 className="text-base font-bold text-[#1E3A5F]">Nurse calls</h2>
+        <h2 className="text-base font-bold text-brand-navy">Nurse calls</h2>
         <Link
           href="/dashboard/nurse-call"
-          className="rounded-lg bg-[#9EE0B8] px-3 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-[#8AD6A8]"
+          className="rounded-lg bg-brand-mint px-3 py-1.5 text-xs font-semibold text-brand-navy transition hover:bg-brand-mint-hover"
         >
           Open board
         </Link>
@@ -50,7 +45,7 @@ export function NurseCallsCard({
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-baseline gap-1.5">
-                      <span className="text-xs font-bold text-[#1E3A5F]">
+                      <span className="text-xs font-bold text-brand-navy">
                         {call.room}
                       </span>
                       <span className="text-[11px] font-medium text-slate-500">
@@ -90,7 +85,7 @@ export function NurseCallsCard({
                     <button
                       type="button"
                       onClick={() => onAccept(call.id)}
-                      className="rounded-md bg-[#9EE0B8] px-2.5 py-1 text-[11px] font-semibold text-[#1E3A5F] transition hover:bg-[#8AD6A8]"
+                      className="rounded-md bg-brand-mint px-2.5 py-1 text-[11px] font-semibold text-brand-navy transition hover:bg-brand-mint-hover"
                     >
                       {call.status === 'Accepted' ? 'Accepted' : 'Accept'}
                     </button>

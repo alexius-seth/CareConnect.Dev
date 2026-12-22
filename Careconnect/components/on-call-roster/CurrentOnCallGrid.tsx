@@ -34,7 +34,7 @@ export function CurrentOnCallGrid({
               <p className="text-[11px] font-medium text-slate-500">
                 {dept.name}
               </p>
-              <p className="mt-0.5 text-[13px] font-bold leading-snug text-[#1E3A5F]">
+              <p className="mt-0.5 text-[13px] font-bold leading-snug text-brand-navy">
                 {activeShift ? activeShift.staffName : 'Unassigned'}
               </p>
             </div>
@@ -53,8 +53,8 @@ export function CurrentOnCallGrid({
                 )}
               </div>
 
-              <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-1 text-[11px] font-bold text-[#1E3A5F] tabular-nums">
-                <PhoneCall className="h-3 w-3 text-[#1E3A5F]" />
+              <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-1 text-[11px] font-bold text-brand-navy tabular-nums">
+                <PhoneCall className="h-3 w-3 text-brand-navy" />
                 {dept.extension}
               </span>
             </div>

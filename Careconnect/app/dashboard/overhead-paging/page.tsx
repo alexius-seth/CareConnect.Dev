@@ -7,9 +7,11 @@ import {
   PagingPriority,
   PagingZone,
   RecentPageItem,
-} from '@/types/careconnect';
+} from '@/types/overheadPaging';
 import { NewAnnouncementCard } from '@/components/overhead-paging/NewAnnouncementCard';
 import { RecentPagesCard } from '@/components/overhead-paging/RecentPagesCard';
+import { NoticeBanner } from '@/components/ui/NoticeBanner';
+import { useNotice } from '@/hooks/useNotice';
 
 function getZoneCode(zone: PagingZone): string {
   switch (zone) {
@@ -35,14 +37,7 @@ export default function OverheadPagingPage() {
   const [playAllZones, setPlayAllZones] = useState(true);
   const [recentPages, setRecentPages] =
     useState<RecentPageItem[]>(INITIAL_RECENT_PAGES);
-  const [statusNotice, setStatusNotice] = useState<string | null>(null);
-
-  const showNotice = (text: string) => {
-    setStatusNotice(text);
-    setTimeout(() => {
-      setStatusNotice((prev) => (prev === text ? null : prev));
-    }, 2500);
-  };
+  const { notice, showNotice } = useNotice();
 
   const handlePreviewVoice = () => {
     const textToSpeak = message.trim() || 'Sample hospital paging announcement.';
@@ -75,11 +70,7 @@ export default function OverheadPagingPage() {
 
   return (
     <div className="space-y-4">
-      {statusNotice && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-[#1E3A5F]">
-          {statusNotice}
-        </div>
-      )}
+      <NoticeBanner notice={notice} />
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
         <div className="lg:col-span-6">

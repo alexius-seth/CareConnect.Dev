@@ -5,7 +5,7 @@ import { Megaphone, Hash, MessageSquare } from 'lucide-react';
 import { ChannelSidebar } from '@/components/secure-messaging/ChannelSidebar';
 import { MessageList } from '@/components/secure-messaging/MessageList';
 import { MessageComposer } from '@/components/secure-messaging/MessageComposer';
-import { INITIAL_MESSAGES, MESSAGING_CHANNELS } from '@/data/messaging';
+import { INITIAL_MESSAGES, MESSAGING_CHANNELS } from '@/data/mockMessaging';
 import {
   ChatMessage,
   MessagePriority,
@@ -92,8 +92,8 @@ export default function MessagingPage() {
       <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-2xs">
         {/* Channel Header */}
         <header className="flex shrink-0 items-center gap-2 border-b border-slate-100 px-4 py-3 sm:px-5">
-          <ChannelIcon className="h-4 w-4 text-[#1E3A5F]" />
-          <h2 className="text-sm font-bold text-[#1E3A5F]">
+          <ChannelIcon className="h-4 w-4 text-brand-navy" />
+          <h2 className="text-sm font-bold text-brand-navy">
             {activeChannel.name}
           </h2>
         </header>

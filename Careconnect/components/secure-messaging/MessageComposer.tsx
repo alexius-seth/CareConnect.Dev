@@ -43,14 +43,14 @@ export function MessageComposer({
   return (
     <div className="flex items-center gap-2 border-t border-slate-100 bg-white px-3 py-3 sm:px-4">
       {/* Input Pill */}
-      <div className="flex flex-1 items-center gap-2 rounded-full border border-slate-200 bg-slate-50/50 py-1.5 pl-4 pr-1.5 focus-within:border-[#4682B4] focus-within:bg-white">
+      <div className="flex flex-1 items-center gap-2 rounded-full border border-slate-200 bg-slate-50/50 py-1.5 pl-4 pr-1.5 focus-within:border-brand-blue focus-within:bg-white">
         <textarea
           rows={1}
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={`${placeholderPrefix} ... (Enter to send, Shift + Enter for new line)`}
-          className="max-h-24 flex-1 resize-none bg-transparent text-xs text-[#1E3A5F] placeholder:text-slate-400 focus:outline-none"
+          className="max-h-24 flex-1 resize-none bg-transparent text-xs text-brand-navy placeholder:text-slate-400 focus:outline-none"
         />
 
         <button
@@ -58,7 +58,7 @@ export function MessageComposer({
           onClick={handleSend}
           disabled={!text.trim()}
           aria-label="Send message"
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#9EE0B8] text-[#1E3A5F] transition hover:bg-[#89d6a7] disabled:opacity-50"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-mint text-brand-navy transition hover:bg-brand-mint-hover disabled:opacity-50"
         >
           <Send className="h-3.5 w-3.5" />
         </button>
@@ -69,7 +69,7 @@ export function MessageComposer({
         <button
           type="button"
           onClick={() => setDropdownOpen((prev) => !prev)}
-          className="flex min-w-[88px] items-center justify-between gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#1E3A5F] shadow-2xs transition hover:bg-slate-50"
+          className="flex min-w-[88px] items-center justify-between gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-brand-navy shadow-2xs transition hover:bg-slate-50"
         >
           <span>{priority}</span>
           <ChevronDown className="h-3.5 w-3.5 text-slate-500" />
@@ -87,7 +87,7 @@ export function MessageComposer({
                 }}
                 className={`flex w-full items-center px-3 py-1.5 text-left text-xs font-medium transition hover:bg-slate-100 ${
                   option === priority
-                    ? 'bg-slate-50 font-bold text-[#1E3A5F]'
+                    ? 'bg-slate-50 font-bold text-brand-navy'
                     : 'text-slate-700'
                 }`}
               >

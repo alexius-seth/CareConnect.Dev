@@ -1,5 +1,5 @@
 // data/mockOmnichannel.ts
-import { InboxThread } from '@/types/careconnect';
+import { InboxThread } from '@/types/omnichannel';
 
 export const INITIAL_INBOX_THREADS: InboxThread[] = [
   {

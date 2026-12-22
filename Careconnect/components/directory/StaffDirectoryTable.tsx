@@ -7,7 +7,7 @@ import {
   MessageSquare,
   Phone,
 } from 'lucide-react';
-import { DirectoryStaffMember } from '@/types/careconnect';
+import { DirectoryStaffMember } from '@/types/directory';
 
 interface StaffDirectoryTableProps {
   staff: DirectoryStaffMember[];
@@ -25,7 +25,7 @@ function getStatusDot(status: DirectoryStaffMember['status']) {
     case 'Available':
       return 'bg-green-500';
     case 'On a call':
-      return 'bg-[#4682B4]';
+      return 'bg-brand-blue';
     case 'Busy':
       return 'bg-red-500';
     default:
@@ -61,7 +61,7 @@ export function StaffDirectoryTable({
               <tr key={member.id} className="hover:bg-slate-50/60">
                 <td className="px-3 py-2.5">
                   <div className="flex items-center gap-2.5">
-                    <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#4682B4] text-[10px] font-bold text-white">
+                    <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-blue text-[10px] font-bold text-white">
                       {member.initials}
                       <span
                         aria-hidden="true"
@@ -71,7 +71,7 @@ export function StaffDirectoryTable({
                       />
                     </div>
                     <div className="leading-tight">
-                      <p className="font-bold text-[#1E3A5F]">{member.name}</p>
+                      <p className="font-bold text-brand-navy">{member.name}</p>
                       <p className="text-[10px] text-slate-400">
                         {member.role} · {member.ext}
                       </p>
@@ -92,7 +92,7 @@ export function StaffDirectoryTable({
                     <button
                       type="button"
                       onClick={() => onCall(member.name, member.ext)}
-                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1E3A5F] transition hover:bg-slate-50"
+                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-brand-navy transition hover:bg-slate-50"
                     >
                       <Phone className="h-3 w-3 text-slate-500" />
                       <span>Call</span>
@@ -100,7 +100,7 @@ export function StaffDirectoryTable({
                     <button
                       type="button"
                       onClick={() => onMessage(member.name)}
-                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1E3A5F] transition hover:bg-slate-50"
+                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-brand-navy transition hover:bg-slate-50"
                     >
                       <MessageSquare className="h-3 w-3 text-slate-500" />
                       <span>Message</span>
@@ -121,7 +121,7 @@ export function StaffDirectoryTable({
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
             aria-label="Rows per page"
-            className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs font-semibold text-[#1E3A5F] focus:border-[#4682B4] focus:outline-none"
+            className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs font-semibold text-brand-navy focus:border-brand-blue focus:outline-none"
           >
             <option value={10}>10</option>
             <option value={20}>20</option>
@@ -147,8 +147,8 @@ export function StaffDirectoryTable({
               onClick={() => onPageChange(p)}
               className={`px-1.5 text-xs tabular-nums ${
                 p === page
-                  ? 'font-bold text-[#1E3A5F]'
-                  : 'text-slate-400 hover:text-[#1E3A5F]'
+                  ? 'font-bold text-brand-navy'
+                  : 'text-slate-400 hover:text-brand-navy'
               }`}
             >
               {p}

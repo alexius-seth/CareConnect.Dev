@@ -7,7 +7,7 @@ import { RecentHistoryTable } from '@/components/emergency-code/RecentHistoryTab
 import {
   getInitialActiveCodes,
   INITIAL_HISTORY,
-} from '@/data/emergencyCodes';
+} from '@/data/mockEmergencyCodes';
 import {
   ActiveEmergencyCode,
   EmergencyCodeHistoryItem,

@@ -10,7 +10,7 @@ import {
   STAFF_OPTIONS,
   getInitialShifts,
   getRosterDays,
-} from '@/data/onCallRoster';
+} from '@/data/mockOnCallRoster';
 import { OnCallShift, RosterDayColumn } from '@/types/roster';
 
 export default function OnCallRosterPage() {
@@ -68,7 +68,7 @@ export default function OnCallRosterPage() {
         <button
           type="button"
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#9EE0B8] px-3.5 py-1.5 text-xs font-bold text-[#1E3A5F] shadow-2xs transition hover:bg-[#89d6a7]"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-brand-mint px-3.5 py-1.5 text-xs font-bold text-brand-navy shadow-2xs transition hover:bg-brand-mint-hover"
         >
           <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
           <span>Add shift</span>
