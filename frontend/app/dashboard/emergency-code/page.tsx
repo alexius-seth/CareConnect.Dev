@@ -1,0 +1,70 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { CodeCallGrid } from '@/components/emergency-code/CodeCallGrid';
+import { ActiveCodesList } from '@/components/emergency-code/ActiveCodesList';
+import { RecentHistoryTable } from '@/components/emergency-code/RecentHistoryTable';
+import {
+  getInitialActiveCodes,
+  INITIAL_HISTORY,
+} from '@/data/mockEmergencyCodes';
+import {
+  ActiveEmergencyCode,
+  EmergencyCodeHistoryItem,
+} from '@/types/emergency';
+import { formatTimer } from '@/lib/formatTimer';
+
+export default function EmergencyCodesPage() {
+  const [activeCodes, setActiveCodes] = useState<ActiveEmergencyCode[]>([]);
+  const [history, setHistory] =
+    useState<EmergencyCodeHistoryItem[]>(INITIAL_HISTORY);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      const initialCodes = getInitialActiveCodes(Date.now());
+      setActiveCodes((prev) => [...prev, ...initialCodes]);
+    }, 0);
+    return () => clearTimeout(timeout);
+  }, []);
+
+  const handleAllClear = (id: string) => {
+    const target = activeCodes.find((c) => c.id === id);
+    if (!target) return;
+
+    const calledAt = new Date(target.calledAt);
+    const calledAtFormatted =
+      calledAt.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+      }) +
+      ', ' +
+      calledAt.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      });
+
+    const newHistoryEntry: EmergencyCodeHistoryItem = {
+      id: `hist-${Date.now()}`,
+      codeKey: target.codeKey,
+      room: target.location,
+      department: target.department,
+      calledAtFormatted,
+      calledBy: target.calledBy,
+      firstResponse: '—', // Response times are not tracked yet
+      duration: formatTimer((Date.now() - target.calledAt) / 1000),
+      outcome: 'All Clear',
+    };
+
+    setActiveCodes((prev) => prev.filter((c) => c.id !== id));
+    setHistory((prev) => [newHistoryEntry, ...prev]);
+  };
+
+  return (
+    <div className="space-y-4 pt-4">
+      <CodeCallGrid />
+      <ActiveCodesList activeCodes={activeCodes} onAllClear={handleAllClear} />
+      <RecentHistoryTable history={history} />
+    </div>
+  );
+}
