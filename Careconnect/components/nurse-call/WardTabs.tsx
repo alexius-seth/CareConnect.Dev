@@ -2,7 +2,7 @@
 'use client';
 
 import { WARD_TABS } from '@/data/mockNurseCall';
-import { WardName } from '@/types/careconnect';
+import { WardName } from '@/types/nurseCall';
 
 interface WardTabsProps {
   selectedWard: 'All wards' | WardName;
@@ -21,8 +21,8 @@ export function WardTabs({ selectedWard, onSelectWard }: WardTabsProps) {
             onClick={() => onSelectWard(ward)}
             className={`shrink-0 border-b-2 pb-2 text-xs font-semibold transition ${
               isActive
-                ? 'border-[#1E3A5F] text-[#1E3A5F]'
-                : 'border-transparent text-slate-500 hover:text-[#1E3A5F]'
+                ? 'border-brand-navy text-brand-navy'
+                : 'border-transparent text-slate-500 hover:text-brand-navy'
             }`}
           >
             {ward}

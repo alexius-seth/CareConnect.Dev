@@ -13,7 +13,7 @@ export default function DashboardLayout({
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-[#F4F7F9]">
+    <div className="flex h-dvh w-full overflow-hidden bg-canvas">
       <Sidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}

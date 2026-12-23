@@ -13,12 +13,14 @@ import {
   DirectoryDepartmentRow,
   DirectoryTab,
   ExternalContactItem,
-} from '@/types/careconnect';
+} from '@/types/directory';
 import { DirectoryToolbar } from '@/components/directory/DirectoryToolbar';
 import { StaffDirectoryTable } from '@/components/directory/StaffDirectoryTable';
 import { DepartmentsRingGroupsTable } from '@/components/directory/DepartmentsRingGroupsTable';
 import { DialPlanTable } from '@/components/directory/DialPlanTable';
 import { ExternalContactsTable } from '@/components/directory/ExternalContactsTable';
+import { NoticeBanner } from '@/components/ui/NoticeBanner';
+import { useNotice } from '@/hooks/useNotice';
 
 export default function DirectoryPage() {
   const [activeTab, setActiveTab] = useState<DirectoryTab>('staff');
@@ -28,14 +30,7 @@ export default function DirectoryPage() {
   const [contacts, setContacts] = useState<ExternalContactItem[]>(
     INITIAL_EXTERNAL_CONTACTS
   );
-  const [notice, setNotice] = useState<string | null>(null);
-
-  const showNotice = (text: string) => {
-    setNotice(text);
-    setTimeout(() => {
-      setNotice((prev) => (prev === text ? null : prev));
-    }, 2500);
-  };
+  const { notice, showNotice } = useNotice();
 
   const q = searchQuery.trim().toLowerCase();
 
@@ -131,11 +126,7 @@ export default function DirectoryPage() {
         onAddContact={handleAddContact}
       />
 
-      {notice && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-[#1E3A5F]">
-          {notice}
-        </div>
-      )}
+      <NoticeBanner notice={notice} />
 
       {activeTab === 'staff' && (
         <StaffDirectoryTable

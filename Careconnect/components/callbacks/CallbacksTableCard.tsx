@@ -2,7 +2,7 @@
 'use client';
 
 import { Phone } from 'lucide-react';
-import { CallbackItem, CallbackStatus } from '@/types/careconnect';
+import { CallbackItem, CallbackStatus } from '@/types/callbacks';
 
 interface CallbacksTableCardProps {
   items: CallbackItem[];
@@ -46,7 +46,7 @@ export function CallbacksTableCard({
               {items.map((item) => (
                 <tr key={item.id} className="hover:bg-slate-50/60">
                   <td className="px-3 py-3 align-middle">
-                    <p className="font-bold text-[#1E3A5F]">{item.callerName}</p>
+                    <p className="font-bold text-brand-navy">{item.callerName}</p>
                     <p className="mt-0.5 text-[11px] text-slate-400 tabular-nums">
                       {item.phone}
                     </p>
@@ -76,14 +76,14 @@ export function CallbacksTableCard({
                         <button
                           type="button"
                           onClick={() => onClaim(item.id)}
-                          className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1E3A5F] transition hover:bg-slate-50"
+                          className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-brand-navy transition hover:bg-slate-50"
                         >
                           Claim
                         </button>
                         <button
                           type="button"
                           onClick={() => onCall(item)}
-                          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1E3A5F] transition hover:bg-slate-50"
+                          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-brand-navy transition hover:bg-slate-50"
                         >
                           <Phone className="h-3 w-3 text-slate-500" />
                           <span>Call</span>
@@ -91,7 +91,7 @@ export function CallbacksTableCard({
                         <button
                           type="button"
                           onClick={() => onDone(item.id)}
-                          className="rounded-md bg-[#9EE0B8] px-2.5 py-1 text-[11px] font-semibold text-[#1E3A5F] transition hover:bg-[#8AD6A8]"
+                          className="rounded-md bg-brand-mint px-2.5 py-1 text-[11px] font-semibold text-brand-navy transition hover:bg-brand-mint-hover"
                         >
                           Done
                         </button>

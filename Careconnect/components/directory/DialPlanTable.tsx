@@ -1,5 +1,5 @@
 // components/directory/DialPlanTable.tsx
-import { DialPlanEntry } from '@/types/careconnect';
+import { DialPlanEntry } from '@/types/directory';
 
 interface DialPlanTableProps {
   entries: DialPlanEntry[];
@@ -19,7 +19,7 @@ export function DialPlanTable({ entries }: DialPlanTableProps) {
           <tbody className="divide-y divide-slate-100 text-xs">
             {entries.map((entry) => (
               <tr key={entry.id} className="hover:bg-slate-50/60">
-                <td className="w-48 px-3 py-3 font-bold text-[#1E3A5F]">
+                <td className="w-48 px-3 py-3 font-bold text-brand-navy">
                   {entry.dial}
                 </td>
                 <td className="px-3 py-3 text-slate-700">{entry.routesTo}</td>

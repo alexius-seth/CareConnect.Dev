@@ -1,36 +1,26 @@
 // app/dashboard/operator-panel/page.tsx
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   OPERATOR_DEPARTMENTS,
   INITIAL_LIVE_INTERNAL_CALLS,
 } from '@/data/mockOperatorPanel';
 import { ON_CALL_NOW } from '@/data/mockCommandCenter';
-import { LiveInternalCall, PresenceStatus } from '@/types/careconnect';
+import { PresenceStatus } from '@/types/operatorPanel';
 import { OperatorFilterBar } from '@/components/operator-panel/OperatorFilterBar';
 import { DepartmentExtensionsBoard } from '@/components/operator-panel/DepartmentExtensionsBoard';
 import { LiveInternalCallsCard } from '@/components/operator-panel/LiveInternalCallsCard';
 import { WaitingCallersCard } from '@/components/operator-panel/WaitingCallersCard';
 import { OnCallNowCard } from '@/components/command-center/OnCallNowCard';
+import { NoticeBanner } from '@/components/ui/NoticeBanner';
+import { useNotice } from '@/hooks/useNotice';
 
 export default function OperatorPanelPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDepartment, setSelectedDepartment] = useState('All');
   const [selectedStatus, setSelectedStatus] = useState<PresenceStatus | 'All'>('All');
-  const [liveCalls, setLiveCalls] = useState<LiveInternalCall[]>(
-    INITIAL_LIVE_INTERNAL_CALLS
-  );
-  const [dialBanner, setDialBanner] = useState<string | null>(null);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setLiveCalls((prev) =>
-        prev.map((c) => ({ ...c, elapsedSeconds: c.elapsedSeconds + 1 }))
-      );
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
+  const { notice, showNotice } = useNotice();
 
   const departmentNames = useMemo(
     () => OPERATOR_DEPARTMENTS.map((d) => d.department),
@@ -72,12 +62,7 @@ export default function OperatorPanelPage() {
   };
 
   const handleDial = (targetLabel: string, ext: string) => {
-    setDialBanner(`Dialing ${targetLabel} · Ext ${ext}`);
-    setTimeout(() => {
-      setDialBanner((current) =>
-        current === `Dialing ${targetLabel} · Ext ${ext}` ? null : current
-      );
-    }, 2500);
+    showNotice(`Dialing ${targetLabel} · Ext ${ext}`);
   };
 
   return (
@@ -92,11 +77,7 @@ export default function OperatorPanelPage() {
         onStatusToggle={handleStatusToggle}
       />
 
-      {dialBanner && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-[#1E3A5F]">
-          {dialBanner}
-        </div>
-      )}
+      <NoticeBanner notice={notice} />
 
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Left: Department Extensions Board */}
@@ -109,7 +90,7 @@ export default function OperatorPanelPage() {
 
         {/* Right: Live Internal Calls, Waiting Callers, On-Call Quick Dial */}
         <div className="space-y-4 lg:col-span-4">
-          <LiveInternalCallsCard calls={liveCalls} />
+          <LiveInternalCallsCard calls={INITIAL_LIVE_INTERNAL_CALLS} />
           <WaitingCallersCard count={0} />
           <OnCallNowCard departments={ON_CALL_NOW} />
         </div>

@@ -27,9 +27,9 @@ export default function ReportsPage() {
           title="Calls · last 7 days"
           data={CALLS_LAST_7_DAYS}
           primaryLabel="Answered"
-          primaryColorClass="bg-[#4682B4]"
+          primaryColorClass="bg-brand-blue"
           secondaryLabel="Missed/busy"
-          secondaryColorClass="bg-[#9EE0B8]"
+          secondaryColorClass="bg-brand-mint"
           tertiaryLabel="Abandoned"
           tertiaryColorClass="bg-red-500"
         />
@@ -37,9 +37,9 @@ export default function ReportsPage() {
           title="Hourly load · last 24h"
           data={HOURLY_LOAD_24H}
           primaryLabel="Internal"
-          primaryColorClass="bg-[#4682B4]"
+          primaryColorClass="bg-brand-blue"
           secondaryLabel="Inbound (PSTN/IVR)"
-          secondaryColorClass="bg-[#9EE0B8]"
+          secondaryColorClass="bg-brand-mint"
         />
       </div>
 

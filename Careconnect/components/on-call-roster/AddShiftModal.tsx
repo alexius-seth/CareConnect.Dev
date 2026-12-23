@@ -1,12 +1,18 @@
 'use client';
 
 import { useState } from 'react';
-import { X, Calendar } from 'lucide-react';
-import { DepartmentInfo, OnCallShift, StaffOption } from '@/types/roster';
+import { X } from 'lucide-react';
+import {
+  DepartmentInfo,
+  OnCallShift,
+  RosterDayColumn,
+  StaffOption,
+} from '@/types/roster';
 
 interface AddShiftModalProps {
   isOpen: boolean;
   departments: DepartmentInfo[];
+  days: RosterDayColumn[];
   staffOptions: StaffOption[];
   onClose: () => void;
   onSave: (shift: Omit<OnCallShift, 'id'>) => void;
@@ -15,14 +21,15 @@ interface AddShiftModalProps {
 export function AddShiftModal({
   isOpen,
   departments,
+  days,
   staffOptions,
   onClose,
   onSave,
 }: AddShiftModalProps) {
   const [departmentId, setDepartmentId] = useState(departments[0]?.id ?? 'cardio');
   const [staffName, setStaffName] = useState(staffOptions[0]?.name ?? 'Arnel Domingo');
-  const [starts, setStarts] = useState('25/12/2026  03:00 PM');
-  const [ends, setEnds] = useState('26/12/2026  03:00 AM');
+  const [starts, setStarts] = useState(`${days[0].key}T15:00`);
+  const [ends, setEnds] = useState(`${days[1].key}T03:00`);
   const [label, setLabel] = useState('On call');
 
   if (!isOpen) return null;
@@ -31,18 +38,16 @@ export function AddShiftModal({
     e.preventDefault();
     if (!staffName.trim()) return;
 
-    // Infer the day column from the start date string (defaults to 'tue')
-    let dayKey: OnCallShift['dayKey'] = 'tue';
-    if (starts.includes('26/')) dayKey = 'wed';
-    else if (starts.includes('27/')) dayKey = 'thu';
-    else if (starts.includes('28/')) dayKey = 'fri';
-
     onSave({
       departmentId,
       staffName,
-      dayKey,
+      dayKey: starts.slice(0, 10),
       label: label.trim() || 'On call',
-      untilTime: '08:00 PM',
+      untilTime: new Date(ends).toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      }),
       startsAt: starts,
       endsAt: ends,
     });
@@ -61,7 +66,7 @@ export function AddShiftModal({
         <div className="flex items-center justify-between gap-3">
           <h2
             id="add-shift-title"
-            className="text-base font-bold text-[#1E3A5F]"
+            className="text-base font-bold text-brand-navy"
           >
             Add on-call shift
           </h2>
@@ -69,7 +74,7 @@ export function AddShiftModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-[#1E3A5F]"
+            className="rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-brand-navy"
           >
             <X className="h-5 w-5" />
           </button>
@@ -89,7 +94,7 @@ export function AddShiftModal({
                 id="shift-dept"
                 value={departmentId}
                 onChange={(e) => setDepartmentId(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-[#1E3A5F] focus:border-[#4682B4] focus:outline-none focus:ring-1 focus:ring-[#4682B4]"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-brand-navy focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
               >
                 {departments.map((dept) => (
                   <option key={dept.id} value={dept.id}>
@@ -110,7 +115,7 @@ export function AddShiftModal({
                 id="shift-staff"
                 value={staffName}
                 onChange={(e) => setStaffName(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-[#1E3A5F] focus:border-[#4682B4] focus:outline-none focus:ring-1 focus:ring-[#4682B4]"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-brand-navy focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
               >
                 {staffOptions.map((staff) => (
                   <option key={staff.id} value={staff.name}>
@@ -129,16 +134,16 @@ export function AddShiftModal({
               >
                 Starts
               </label>
-              <div className="relative">
-                <input
-                  id="shift-starts"
-                  type="text"
-                  value={starts}
-                  onChange={(e) => setStarts(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 pr-8 text-xs text-[#1E3A5F] tabular-nums focus:border-[#4682B4] focus:outline-none focus:ring-1 focus:ring-[#4682B4]"
-                />
-                <Calendar className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              </div>
+              <input
+                id="shift-starts"
+                type="datetime-local"
+                required
+                min={`${days[0].key}T00:00`}
+                max={`${days[days.length - 1].key}T23:59`}
+                value={starts}
+                onChange={(e) => setStarts(e.target.value)}
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-brand-navy tabular-nums focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
+              />
             </div>
 
             <div>
@@ -148,16 +153,15 @@ export function AddShiftModal({
               >
                 Ends
               </label>
-              <div className="relative">
-                <input
-                  id="shift-ends"
-                  type="text"
-                  value={ends}
-                  onChange={(e) => setEnds(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 pr-8 text-xs text-[#1E3A5F] tabular-nums focus:border-[#4682B4] focus:outline-none focus:ring-1 focus:ring-[#4682B4]"
-                />
-                <Calendar className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              </div>
+              <input
+                id="shift-ends"
+                type="datetime-local"
+                required
+                min={starts}
+                value={ends}
+                onChange={(e) => setEnds(e.target.value)}
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-brand-navy tabular-nums focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
+              />
             </div>
           </div>
 
@@ -174,7 +178,7 @@ export function AddShiftModal({
               value={label}
               onChange={(e) => setLabel(e.target.value)}
               placeholder="On call"
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-[#1E3A5F] focus:border-[#4682B4] focus:outline-none focus:ring-1 focus:ring-[#4682B4]"
+              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-brand-navy focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
             />
           </div>
 
@@ -183,13 +187,13 @@ export function AddShiftModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-slate-50"
+              className="rounded-lg border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-brand-navy transition hover:bg-slate-50"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#9EE0B8] px-4 py-1.5 text-xs font-bold text-[#1E3A5F] shadow-2xs transition hover:bg-[#89d6a7]"
+              className="rounded-lg bg-brand-mint px-4 py-1.5 text-xs font-bold text-brand-navy shadow-2xs transition hover:bg-brand-mint-hover"
             >
               Save shift
             </button>

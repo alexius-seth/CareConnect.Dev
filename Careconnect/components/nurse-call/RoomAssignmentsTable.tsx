@@ -3,7 +3,7 @@
 
 import { ChevronDown } from 'lucide-react';
 import { AVAILABLE_NURSES } from '@/data/mockNurseCall';
-import { WardRoom } from '@/types/careconnect';
+import { WardRoom } from '@/types/nurseCall';
 
 interface RoomAssignmentsTableProps {
   rooms: WardRoom[];
@@ -17,7 +17,7 @@ export function RoomAssignmentsTable({
   return (
     <section className="flex h-96 flex-col rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
       <div className="mb-3 shrink-0">
-        <h2 className="text-base font-bold text-[#1E3A5F]">Room Assignments</h2>
+        <h2 className="text-base font-bold text-brand-navy">Room Assignments</h2>
       </div>
 
       <div className="card-scroll flex-1 overflow-auto pr-1">
@@ -33,7 +33,7 @@ export function RoomAssignmentsTable({
             {rooms.map((room) => (
               <tr key={room.id} className="hover:bg-slate-50/60">
                 <td className="px-2 py-2.5">
-                  <span className="font-bold text-[#1E3A5F]">
+                  <span className="font-bold text-brand-navy">
                     {room.roomNumber}
                   </span>{' '}
                   <span className="text-[11px] text-slate-400">
@@ -49,7 +49,7 @@ export function RoomAssignmentsTable({
                       value={room.assignedNurse}
                       onChange={(e) => onAssignNurse(room.id, e.target.value)}
                       aria-label={`Assign nurse for room ${room.roomNumber}`}
-                      className="w-full appearance-none rounded-md border border-slate-200 bg-slate-50/70 py-1.5 pr-8 pl-2.5 text-[11px] font-semibold text-[#1E3A5F] focus:border-[#4682B4] focus:outline-none"
+                      className="w-full appearance-none rounded-md border border-slate-200 bg-slate-50/70 py-1.5 pr-8 pl-2.5 text-[11px] font-semibold text-brand-navy focus:border-brand-blue focus:outline-none"
                     >
                       {AVAILABLE_NURSES.map((nurse) => (
                         <option key={nurse} value={nurse}>

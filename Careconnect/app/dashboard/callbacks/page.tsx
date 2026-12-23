@@ -3,26 +3,21 @@
 
 import { useMemo, useState } from 'react';
 import { INITIAL_CALLBACKS } from '@/data/mockCallbacks';
-import { CallbackItem, CallbackStatus } from '@/types/careconnect';
+import { CallbackItem, CallbackStatus } from '@/types/callbacks';
 import { CallbacksFilterDropdown } from '@/components/callbacks/CallbacksFilterDropdown';
 import { CallbacksTableCard } from '@/components/callbacks/CallbacksTableCard';
+import { NoticeBanner } from '@/components/ui/NoticeBanner';
+import { useNotice } from '@/hooks/useNotice';
 
 export default function CallbacksPage() {
   const [callbacks, setCallbacks] = useState<CallbackItem[]>(INITIAL_CALLBACKS);
   const [statusFilter, setStatusFilter] = useState<CallbackStatus>('Open');
-  const [banner, setBanner] = useState<string | null>(null);
+  const { notice, showNotice } = useNotice();
 
   const visibleItems = useMemo(
     () => callbacks.filter((cb) => cb.status === statusFilter),
     [callbacks, statusFilter]
   );
-
-  const showBanner = (message: string) => {
-    setBanner(message);
-    setTimeout(() => {
-      setBanner((prev) => (prev === message ? null : prev));
-    }, 2500);
-  };
 
   const handleClaim = (id: string) => {
     setCallbacks((prev) =>
@@ -30,11 +25,11 @@ export default function CallbacksPage() {
         cb.id === id ? { ...cb, assignedTo: 'System Administrator' } : cb
       )
     );
-    showBanner('Callback claimed by System Administrator.');
+    showNotice('Callback claimed by System Administrator.');
   };
 
   const handleCall = (item: CallbackItem) => {
-    showBanner(`Calling ${item.callerName} (${item.phone})...`);
+    showNotice(`Calling ${item.callerName} (${item.phone})...`);
   };
 
   const handleDone = (id: string) => {
@@ -49,14 +44,14 @@ export default function CallbacksPage() {
           : cb
       )
     );
-    showBanner('Callback marked as completed.');
+    showNotice('Callback marked as completed.');
   };
 
   const handleDismiss = (id: string) => {
     setCallbacks((prev) =>
       prev.map((cb) => (cb.id === id ? { ...cb, status: 'Dismissed' } : cb))
     );
-    showBanner('Callback dismissed.');
+    showNotice('Callback dismissed.');
   };
 
   return (
@@ -68,11 +63,7 @@ export default function CallbacksPage() {
         />
       </div>
 
-      {banner && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-[#1E3A5F]">
-          {banner}
-        </div>
-      )}
+      <NoticeBanner notice={notice} />
 
       <CallbacksTableCard
         items={visibleItems}

@@ -3,11 +3,12 @@ import {
   OperatorDepartmentGroup,
   LiveInternalCall,
   PresenceStatus,
-} from '@/types/careconnect';
+} from '@/types/operatorPanel';
+import { secondsAgo } from './mockClock';
 
 export const PRESENCE_LEGEND: { status: PresenceStatus; dotClass: string }[] = [
   { status: 'Available', dotClass: 'bg-green-600' },
-  { status: 'On a call', dotClass: 'bg-[#1E3A5F]' },
+  { status: 'On a call', dotClass: 'bg-brand-navy' },
   { status: 'Busy', dotClass: 'bg-red-600' },
   { status: 'DND', dotClass: 'bg-red-950' },
   { status: 'Away', dotClass: 'bg-amber-600' },
@@ -96,6 +97,6 @@ export const INITIAL_LIVE_INTERNAL_CALLS: LiveInternalCall[] = [
     from: 'Rosario Aquino, RN',
     to: 'System Administrator (1000)',
     detail: 'Ringing 1 · Internal',
-    elapsedSeconds: 64, // 1:04
+    startedAt: secondsAgo(64), // 1:04
   },
 ];

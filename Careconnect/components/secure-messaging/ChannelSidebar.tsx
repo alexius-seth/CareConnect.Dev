@@ -38,11 +38,11 @@ export function ChannelSidebar({
                   onClick={() => onSelectChannel(channel.id)}
                   className={`flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-xs font-medium transition ${
                     isActive
-                      ? 'bg-[#E5E9EC] font-semibold text-[#1E3A5F]'
-                      : 'text-[#1E3A5F] hover:bg-slate-50'
+                      ? 'bg-[#E5E9EC] font-semibold text-brand-navy'
+                      : 'text-brand-navy hover:bg-slate-50'
                   }`}
                 >
-                  <Megaphone className="h-3.5 w-3.5 shrink-0 text-[#1E3A5F]" />
+                  <Megaphone className="h-3.5 w-3.5 shrink-0 text-brand-navy" />
                   <span className="truncate">{channel.name}</span>
                 </button>
               );
@@ -65,8 +65,8 @@ export function ChannelSidebar({
                   onClick={() => onSelectChannel(channel.id)}
                   className={`flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-xs font-medium transition ${
                     isActive
-                      ? 'bg-[#E5E9EC] font-semibold text-[#1E3A5F]'
-                      : 'text-[#1E3A5F] hover:bg-slate-50'
+                      ? 'bg-[#E5E9EC] font-semibold text-brand-navy'
+                      : 'text-brand-navy hover:bg-slate-50'
                   }`}
                 >
                   <Hash className="h-3.5 w-3.5 shrink-0 text-slate-500" />
@@ -80,13 +80,13 @@ export function ChannelSidebar({
         {/* DIRECT */}
         <div className="border-t border-slate-100 px-3 pt-2.5">
           <div className="flex items-center justify-between px-1.5 pb-1.5">
-            <span className="text-[11px] font-semibold text-[#1E3A5F]">
+            <span className="text-[11px] font-semibold text-brand-navy">
               Direct
             </span>
             <button
               type="button"
               onClick={onNewDirectMessage}
-              className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#1E3A5F] transition hover:text-[#4682B4]"
+              className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-brand-navy transition hover:text-brand-blue"
             >
               <Plus className="h-3 w-3 stroke-[2.5]" />
               New
@@ -104,8 +104,8 @@ export function ChannelSidebar({
                     onClick={() => onSelectChannel(channel.id)}
                     className={`flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-xs font-medium transition ${
                       isActive
-                        ? 'bg-[#E5E9EC] font-semibold text-[#1E3A5F]'
-                        : 'text-[#1E3A5F] hover:bg-slate-50'
+                        ? 'bg-[#E5E9EC] font-semibold text-brand-navy'
+                        : 'text-brand-navy hover:bg-slate-50'
                     }`}
                   >
                     <MessageSquare className="h-3.5 w-3.5 shrink-0 text-slate-500" />

@@ -1,17 +1,12 @@
 // components/contact-center/WaitingCallersPanel.tsx
 'use client';
 
-import { WaitingCallerItem } from '@/types/careconnect';
+import { WaitingCallerItem } from '@/types/contactCenter';
+import { ElapsedTimer } from '@/components/ui/ElapsedTimer';
 
 interface WaitingCallersPanelProps {
   callers: WaitingCallerItem[];
   onAccept: (id: string) => void;
-}
-
-function formatTimer(totalSeconds: number) {
-  const mins = Math.floor(totalSeconds / 60);
-  const secs = totalSeconds % 60;
-  return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
 export function WaitingCallersPanel({
@@ -21,7 +16,7 @@ export function WaitingCallersPanel({
   return (
     <section className="flex h-72 flex-col rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
       <div className="mb-3 flex shrink-0 items-baseline justify-between gap-2">
-        <h2 className="text-sm font-bold text-[#1E3A5F]">Waiting callers</h2>
+        <h2 className="text-sm font-bold text-brand-navy">Waiting callers</h2>
         <span className="text-[11px] font-medium text-slate-400">
           Highest priority first
         </span>
@@ -44,7 +39,7 @@ export function WaitingCallersPanel({
                     className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${caller.dotColorClass}`}
                   />
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-bold text-[#1E3A5F]">
+                    <p className="truncate text-xs font-bold text-brand-navy">
                       {caller.name}
                     </p>
                     <p className="truncate text-[10px] text-slate-400">
@@ -54,13 +49,13 @@ export function WaitingCallersPanel({
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2.5">
-                  <span className="text-xs font-bold text-[#1E3A5F] tabular-nums">
-                    {formatTimer(caller.waitSeconds)}
+                  <span className="text-xs font-bold text-brand-navy tabular-nums">
+                    <ElapsedTimer startedAt={caller.startedAt} />
                   </span>
                   <button
                     type="button"
                     onClick={() => onAccept(caller.id)}
-                    className="rounded-md bg-[#9EE0B8] px-3 py-1 text-[11px] font-semibold text-[#1E3A5F] transition hover:bg-[#8AD6A8]"
+                    className="rounded-md bg-brand-mint px-3 py-1 text-[11px] font-semibold text-brand-navy transition hover:bg-brand-mint-hover"
                   >
                     Accept
                   </button>

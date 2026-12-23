@@ -11,13 +11,13 @@ export function IvrMenuPanel({ onEditClick }: IvrMenuPanelProps) {
   return (
     <section className="flex h-72 flex-col rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
       <div className="mb-3 flex shrink-0 items-center justify-between gap-2">
-        <h2 className="text-sm font-bold text-[#1E3A5F]">
+        <h2 className="text-sm font-bold text-brand-navy">
           IVR — Main Hospital Line
         </h2>
         <button
           type="button"
           onClick={onEditClick}
-          className="rounded-lg bg-[#9EE0B8] px-3 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-[#8AD6A8]"
+          className="rounded-lg bg-brand-mint px-3 py-1.5 text-xs font-semibold text-brand-navy transition hover:bg-brand-mint-hover"
         >
           Edit menu
         </button>
@@ -34,7 +34,7 @@ export function IvrMenuPanel({ onEditClick }: IvrMenuPanelProps) {
               key={opt.key}
               className="grid grid-cols-12 items-center gap-2 py-1.5"
             >
-              <span className="col-span-1 font-bold text-[#1E3A5F] tabular-nums">
+              <span className="col-span-1 font-bold text-brand-navy tabular-nums">
                 {opt.key}
               </span>
               <span className="col-span-6 truncate font-medium text-slate-700">

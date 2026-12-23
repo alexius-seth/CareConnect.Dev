@@ -3,7 +3,8 @@ import {
   ContactCenterQueue,
   IvrMenuOption,
   WaitingCallerItem,
-} from '@/types/careconnect';
+} from '@/types/contactCenter';
+import { secondsAgo } from './mockClock';
 
 export const CONTACT_CENTER_QUEUES: ContactCenterQueue[] = [
   {
@@ -87,7 +88,7 @@ export const INITIAL_WAITING_CALLERS: WaitingCallerItem[] = [
     phone: '0917 298 6693',
     queueAndIvr: 'Admitting & Room Inquiry · IVR 4',
     dotColorClass: 'bg-emerald-500',
-    waitSeconds: 33, // 0:33
+    startedAt: secondsAgo(33), // 0:33
   },
   {
     id: 'wc-2',
@@ -95,7 +96,7 @@ export const INITIAL_WAITING_CALLERS: WaitingCallerItem[] = [
     phone: '0917 555 0142',
     queueAndIvr: 'Switchboard / Operator · IVR 0',
     dotColorClass: 'bg-sky-600',
-    waitSeconds: 33, // 0:33
+    startedAt: secondsAgo(33), // 0:33
   },
   {
     id: 'wc-3',
@@ -103,7 +104,7 @@ export const INITIAL_WAITING_CALLERS: WaitingCallerItem[] = [
     phone: '0927 739 9990',
     queueAndIvr: 'Billing & PhilHealth · IVR 3',
     dotColorClass: 'bg-amber-500',
-    waitSeconds: 33, // 0:33
+    startedAt: secondsAgo(33), // 0:33
   },
 ];
 

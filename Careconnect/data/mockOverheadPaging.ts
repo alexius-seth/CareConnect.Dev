@@ -3,7 +3,7 @@ import {
   PagingPriority,
   PagingZone,
   RecentPageItem,
-} from '@/types/careconnect';
+} from '@/types/overheadPaging';
 
 export const PAGING_ZONES: PagingZone[] = [
   'Entire Hospital',

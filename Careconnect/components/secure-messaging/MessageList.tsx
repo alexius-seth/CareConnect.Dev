@@ -47,7 +47,7 @@ export function MessageList({ messages, onAcknowledge }: MessageListProps) {
               <div
                 className={`max-w-[85%] rounded-xl px-4 py-2.5 text-right text-white shadow-2xs sm:max-w-[70%] ${
                   isStat
-                    ? 'border-2 border-[#C42B2B] bg-[#5B7A94]'
+                    ? 'border-2 border-alert bg-[#5B7A94]'
                     : isUrgent
                     ? 'border-2 border-amber-500 bg-[#5B7A94]'
                     : 'bg-[#5B7A94]'
@@ -95,14 +95,14 @@ export function MessageList({ messages, onAcknowledge }: MessageListProps) {
             <div
               className={`max-w-[85%] rounded-xl bg-white px-4 py-2.5 text-left shadow-2xs sm:max-w-[65%] ${
                 isStat
-                  ? 'border border-[#C42B2B]'
+                  ? 'border border-alert'
                   : isUrgent
                   ? 'border border-amber-500'
                   : 'border border-slate-200/90'
               }`}
             >
               <div className="mb-1 flex flex-wrap items-center gap-2 text-[10px]">
-                <span className="font-bold text-[#1E3A5F]">
+                <span className="font-bold text-brand-navy">
                   {msg.senderName}
                 </span>
                 {msg.senderExt && (
@@ -125,7 +125,7 @@ export function MessageList({ messages, onAcknowledge }: MessageListProps) {
                 )}
               </div>
 
-              <p className="text-xs leading-relaxed text-[#1E3A5F]">
+              <p className="text-xs leading-relaxed text-brand-navy">
                 {msg.content}
               </p>
 
@@ -144,7 +144,7 @@ export function MessageList({ messages, onAcknowledge }: MessageListProps) {
                       <button
                         type="button"
                         onClick={() => onAcknowledge(msg.id)}
-                        className="rounded bg-[#9EE0B8] px-2.5 py-0.5 text-[10px] font-bold text-[#1E3A5F] transition hover:bg-[#89d6a7]"
+                        className="rounded bg-brand-mint px-2.5 py-0.5 text-[10px] font-bold text-brand-navy transition hover:bg-brand-mint-hover"
                       >
                         Acknowledge
                       </button>
