@@ -41,7 +41,7 @@ export function RosterScheduleTable({
             {departments.map((dept) => (
               <tr key={dept.id} className="transition hover:bg-slate-50/50">
                 <td className="py-3 pl-4 pr-3 align-middle">
-                  <div className="font-bold text-[#1E3A5F]">{dept.name}</div>
+                  <div className="font-bold text-brand-navy">{dept.name}</div>
                   <div className="text-[10px] font-medium text-slate-400 tabular-nums">
                     {dept.extension}
                   </div>
@@ -66,7 +66,7 @@ export function RosterScheduleTable({
                             >
                               {shift.label}
                             </span>
-                            <span className="truncate font-medium text-[#1E3A5F]">
+                            <span className="truncate font-medium text-brand-navy">
                               {shift.staffName}
                             </span>
                           </div>

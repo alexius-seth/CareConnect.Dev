@@ -1,5 +1,5 @@
 // data/mockRecordings.ts
-import { CallRecordingItem, RecordingPeriod } from '@/types/careconnect';
+import { CallRecordingItem, RecordingPeriod } from '@/types/recordings';
 
 export const RECORDING_PERIODS: RecordingPeriod[] = [
   '7 days',

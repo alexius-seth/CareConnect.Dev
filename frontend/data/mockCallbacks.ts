@@ -1,5 +1,5 @@
 // data/mockCallbacks.ts
-import { CallbackItem } from '@/types/careconnect';
+import { CallbackItem } from '@/types/callbacks';
 
 export const INITIAL_CALLBACKS: CallbackItem[] = [
   {

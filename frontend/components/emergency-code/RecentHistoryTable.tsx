@@ -33,7 +33,7 @@ export function RecentHistoryTable({ history }: RecentHistoryTableProps) {
     >
       <h2
         id="recent-history-heading"
-        className="mb-3 text-sm font-bold text-[#1E3A5F]"
+        className="mb-3 text-sm font-bold text-brand-navy"
       >
         Recent history
       </h2>
@@ -51,7 +51,7 @@ export function RecentHistoryTable({ history }: RecentHistoryTableProps) {
               <th className="py-2 pl-4 pr-3">Outcome</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 text-[11px] font-medium text-[#1E3A5F]">
+          <tbody className="divide-y divide-slate-100 text-[11px] font-medium text-brand-navy">
             {paginatedRows.map((row) => {
               const def = EMERGENCY_CODE_MAP[row.codeKey];
 
@@ -63,13 +63,13 @@ export function RecentHistoryTable({ history }: RecentHistoryTableProps) {
                         className={`h-7 w-1 shrink-0 rounded-full ${def.accentBar}`}
                         aria-hidden="true"
                       />
-                      <span className="font-semibold text-[#1E3A5F]">
+                      <span className="font-semibold text-brand-navy">
                         {def.label}
                       </span>
                     </div>
                   </td>
                   <td className="px-4 py-2.5">
-                    <div className="font-semibold text-[#1E3A5F]">
+                    <div className="font-semibold text-brand-navy">
                       {row.room}
                     </div>
                     <div className="text-[10px] text-slate-500">
@@ -104,7 +104,7 @@ export function RecentHistoryTable({ history }: RecentHistoryTableProps) {
             id="history-page-size"
             value={pageSize}
             onChange={handlePageSizeChange}
-            className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[11px] font-semibold text-[#1E3A5F] focus:border-[#4682B4] focus:outline-none"
+            className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[11px] font-semibold text-brand-navy focus:border-brand-blue focus:outline-none"
           >
             <option value={5}>5</option>
             <option value={10}>10</option>
@@ -118,7 +118,7 @@ export function RecentHistoryTable({ history }: RecentHistoryTableProps) {
             disabled={safePage === 1}
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
             aria-label="Previous page"
-            className="flex h-5 w-5 items-center justify-center rounded-full bg-[#6EE7B7] text-[#1E3A5F] transition hover:bg-[#34D399] disabled:opacity-40"
+            className="flex h-5 w-5 items-center justify-center rounded-full bg-[#6EE7B7] text-brand-navy transition hover:bg-[#34D399] disabled:opacity-40"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
@@ -131,7 +131,7 @@ export function RecentHistoryTable({ history }: RecentHistoryTableProps) {
                 onClick={() => setCurrentPage(page)}
                 className={`flex h-5 min-w-5 items-center justify-center rounded px-1 text-[11px] tabular-nums transition ${
                   page === safePage
-                    ? 'font-bold text-[#1E3A5F]'
+                    ? 'font-bold text-brand-navy'
                     : 'font-medium text-slate-400 hover:text-slate-700'
                 }`}
               >
@@ -145,7 +145,7 @@ export function RecentHistoryTable({ history }: RecentHistoryTableProps) {
             disabled={safePage === totalPages}
             onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
             aria-label="Next page"
-            className="flex h-5 w-5 items-center justify-center rounded-full bg-[#6EE7B7] text-[#1E3A5F] transition hover:bg-[#34D399] disabled:opacity-40"
+            className="flex h-5 w-5 items-center justify-center rounded-full bg-[#6EE7B7] text-brand-navy transition hover:bg-[#34D399] disabled:opacity-40"
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>

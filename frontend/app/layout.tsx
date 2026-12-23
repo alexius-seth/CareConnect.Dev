@@ -36,7 +36,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={aileron.variable}>
-      <body className="font-sans antialiased bg-[#F4F7F9] text-[#1E3A5F]">
+      <body className="font-sans antialiased bg-canvas text-brand-navy">
         {children}
       </body>
     </html>

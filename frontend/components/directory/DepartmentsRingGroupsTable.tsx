@@ -2,7 +2,7 @@
 'use client';
 
 import { Phone } from 'lucide-react';
-import { DirectoryDepartmentRow } from '@/types/careconnect';
+import { DirectoryDepartmentRow } from '@/types/directory';
 
 interface DepartmentsRingGroupsTableProps {
   departments: DirectoryDepartmentRow[];
@@ -30,7 +30,7 @@ export function DepartmentsRingGroupsTable({
           <tbody className="divide-y divide-slate-100 text-xs">
             {departments.map((dept) => (
               <tr key={dept.id} className="hover:bg-slate-50/60">
-                <td className="px-3 py-3 font-bold text-[#1E3A5F]">
+                <td className="px-3 py-3 font-bold text-brand-navy">
                   {dept.department}
                 </td>
                 <td className="px-3 py-3 text-slate-600">{dept.floor}</td>
@@ -47,7 +47,7 @@ export function DepartmentsRingGroupsTable({
                   <button
                     type="button"
                     onClick={() => onRingGroup(dept)}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1E3A5F] transition hover:bg-slate-50"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-brand-navy transition hover:bg-slate-50"
                   >
                     <Phone className="h-3 w-3 text-slate-500" />
                     <span>Ring group</span>

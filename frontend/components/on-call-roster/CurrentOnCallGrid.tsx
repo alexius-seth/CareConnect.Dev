@@ -6,11 +6,13 @@ import { DepartmentInfo, OnCallShift } from '@/types/roster';
 interface CurrentOnCallGridProps {
   departments: DepartmentInfo[];
   shifts: OnCallShift[];
+  todayKey: string;
 }
 
 export function CurrentOnCallGrid({
   departments,
   shifts,
+  todayKey,
 }: CurrentOnCallGridProps) {
   return (
     <section
@@ -18,9 +20,9 @@ export function CurrentOnCallGrid({
       className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5"
     >
       {departments.map((dept) => {
-        // Show today's ('tue') shift on the summary card
+        // Show today's shift on the summary card
         const activeShift = shifts.find(
-          (s) => s.departmentId === dept.id && s.dayKey === 'tue'
+          (s) => s.departmentId === dept.id && s.dayKey === todayKey
         );
 
         return (
@@ -32,7 +34,7 @@ export function CurrentOnCallGrid({
               <p className="text-[11px] font-medium text-slate-500">
                 {dept.name}
               </p>
-              <p className="mt-0.5 text-[13px] font-bold leading-snug text-[#1E3A5F]">
+              <p className="mt-0.5 text-[13px] font-bold leading-snug text-brand-navy">
                 {activeShift ? activeShift.staffName : 'Unassigned'}
               </p>
             </div>
@@ -51,8 +53,8 @@ export function CurrentOnCallGrid({
                 )}
               </div>
 
-              <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-1 text-[11px] font-bold text-[#1E3A5F] tabular-nums">
-                <PhoneCall className="h-3 w-3 text-[#1E3A5F]" />
+              <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-1 text-[11px] font-bold text-brand-navy tabular-nums">
+                <PhoneCall className="h-3 w-3 text-brand-navy" />
                 {dept.extension}
               </span>
             </div>

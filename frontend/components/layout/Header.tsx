@@ -37,13 +37,13 @@ export function Header({ onToggleSidebar }: HeaderProps) {
           type="button"
           onClick={onToggleSidebar}
           aria-label="Toggle navigation sidebar"
-          className="mt-0.5 shrink-0 rounded-md p-1 text-[#1E3A5F] transition hover:bg-slate-200/70"
+          className="mt-0.5 shrink-0 rounded-md p-1 text-brand-navy transition hover:bg-slate-200/70"
         >
           <Menu className="h-5 w-5" />
         </button>
 
         <div className="min-w-0">
-          <h1 className="text-lg font-bold leading-snug text-[#1E3A5F] sm:text-xl">
+          <h1 className="text-lg font-bold leading-snug text-brand-navy sm:text-xl">
             {activeTabTitle}
           </h1>
           <LiveClock />
@@ -84,7 +84,7 @@ export function Header({ onToggleSidebar }: HeaderProps) {
         </div>
 
         <div className="hidden text-right md:block">
-          <p className="text-sm font-bold leading-tight text-[#1E3A5F]">
+          <p className="text-sm font-bold leading-tight text-brand-navy">
             System Administrator
           </p>
           <p className="mt-0.5 text-[11px] font-medium text-slate-600 tabular-nums">

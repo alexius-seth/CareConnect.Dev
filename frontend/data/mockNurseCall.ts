@@ -1,9 +1,6 @@
 // data/mockNurseCall.ts
-import {
-  NurseCallRequest,
-  WardName,
-  WardRoom,
-} from '@/types/careconnect';
+import { NurseCallRequest, WardName, WardRoom } from '@/types/nurseCall';
+import { secondsAgo } from './mockClock';
 
 export const WARD_TABS: ('All wards' | WardName)[] = [
   'All wards',
@@ -32,7 +29,7 @@ export const INITIAL_NURSE_REQUESTS: NurseCallRequest[] = [
     assignedNurse: 'Juan Ramirez, RN',
     badgeText: 'Escalated L1',
     badgeVariant: 'escalated',
-    elapsedSeconds: 148, // 2:28
+    startedAt: secondsAgo(148), // 2:28
     status: 'Open',
   },
   {
@@ -44,7 +41,7 @@ export const INITIAL_NURSE_REQUESTS: NurseCallRequest[] = [
     assignedNurse: 'Rosario Aquino, RN',
     badgeText: 'Mark Navarro RN, en route',
     badgeVariant: 'enroute',
-    elapsedSeconds: 33, // 0:33
+    startedAt: secondsAgo(33), // 0:33
     status: 'Accepted',
   },
   {
@@ -56,7 +53,7 @@ export const INITIAL_NURSE_REQUESTS: NurseCallRequest[] = [
     assignedNurse: 'Kevin Lim, RN',
     badgeText: 'Escalated L1',
     badgeVariant: 'escalated',
-    elapsedSeconds: 64, // 1:04
+    startedAt: secondsAgo(64), // 1:04
     status: 'Open',
   },
 ];

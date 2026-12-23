@@ -7,12 +7,12 @@ import { RecentHistoryTable } from '@/components/emergency-code/RecentHistoryTab
 import {
   getInitialActiveCodes,
   INITIAL_HISTORY,
-} from '@/data/emergencyCodes';
+} from '@/data/mockEmergencyCodes';
 import {
   ActiveEmergencyCode,
   EmergencyCodeHistoryItem,
-  EmergencyCodeKey,
 } from '@/types/emergency';
+import { formatTimer } from '@/lib/formatTimer';
 
 export default function EmergencyCodesPage() {
   const [activeCodes, setActiveCodes] = useState<ActiveEmergencyCode[]>([]);
@@ -20,37 +20,25 @@ export default function EmergencyCodesPage() {
     useState<EmergencyCodeHistoryItem[]>(INITIAL_HISTORY);
 
   useEffect(() => {
-    setActiveCodes(getInitialActiveCodes(Date.now()));
+    const timeout = setTimeout(() => {
+      const initialCodes = getInitialActiveCodes(Date.now());
+      setActiveCodes((prev) => [...prev, ...initialCodes]);
+    }, 0);
+    return () => clearTimeout(timeout);
   }, []);
 
-  const handleCallCode = (
-    codeKey: EmergencyCodeKey,
-    location: string,
-    department: string
-  ) => {
-    const newCode: ActiveEmergencyCode = {
-      id: `act-${Date.now()}`,
-      codeKey,
-      location,
-      department,
-      calledBy: 'System Administrator',
-      calledAt: Date.now(),
-      responders: ['System Administrator'],
-      status: 'Responding',
-    };
-    setActiveCodes((prev) => [newCode, ...prev]);
-  };
-
-  const handleAllClear = (id: string, elapsedFormatted: string) => {
+  const handleAllClear = (id: string) => {
     const target = activeCodes.find((c) => c.id === id);
     if (!target) return;
 
-    const nowFormatted = new Date().toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-    }) +
+    const calledAt = new Date(target.calledAt);
+    const calledAtFormatted =
+      calledAt.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+      }) +
       ', ' +
-      new Date().toLocaleTimeString('en-US', {
+      calledAt.toLocaleTimeString('en-US', {
         hour: '2-digit',
         minute: '2-digit',
         hour12: true,
@@ -61,10 +49,10 @@ export default function EmergencyCodesPage() {
       codeKey: target.codeKey,
       room: target.location,
       department: target.department,
-      calledAtFormatted: nowFormatted,
+      calledAtFormatted,
       calledBy: target.calledBy,
-      firstResponse: '10s',
-      duration: elapsedFormatted,
+      firstResponse: '—', // Response times are not tracked yet
+      duration: formatTimer((Date.now() - target.calledAt) / 1000),
       outcome: 'All Clear',
     };
 
@@ -74,7 +62,7 @@ export default function EmergencyCodesPage() {
 
   return (
     <div className="space-y-4 pt-4">
-      <CodeCallGrid onCallCode={handleCallCode} />
+      <CodeCallGrid />
       <ActiveCodesList activeCodes={activeCodes} onAllClear={handleAllClear} />
       <RecentHistoryTable history={history} />
     </div>

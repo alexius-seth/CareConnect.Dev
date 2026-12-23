@@ -4,21 +4,16 @@
 import { useMemo, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { INITIAL_RECORDINGS, RECORDING_PERIODS } from '@/data/mockRecordings';
-import { CallRecordingItem, RecordingPeriod } from '@/types/careconnect';
+import { CallRecordingItem, RecordingPeriod } from '@/types/recordings';
 import { RecordingsTable } from '@/components/recordings/RecordingsTable';
+import { NoticeBanner } from '@/components/ui/NoticeBanner';
+import { useNotice } from '@/hooks/useNotice';
 
 export default function RecordingsPage() {
   const [period, setPeriod] = useState<RecordingPeriod>('7 days');
   const [recordings, setRecordings] =
     useState<CallRecordingItem[]>(INITIAL_RECORDINGS);
-  const [notice, setNotice] = useState<string | null>(null);
-
-  const showNotice = (text: string) => {
-    setNotice(text);
-    setTimeout(() => {
-      setNotice((prev) => (prev === text ? null : prev));
-    }, 2500);
-  };
+  const { notice, showNotice } = useNotice();
 
   const filteredRecordings = useMemo(() => {
     if (period === 'All') return recordings;
@@ -42,7 +37,7 @@ export default function RecordingsPage() {
               id="recordings-period"
               value={period}
               onChange={(e) => setPeriod(e.target.value as RecordingPeriod)}
-              className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-1.5 pr-8 pl-3 text-xs font-medium text-[#1E3A5F] shadow-2xs focus:border-[#4682B4] focus:outline-none"
+              className="w-full appearance-none rounded-lg border border-slate-200 bg-white py-1.5 pr-8 pl-3 text-xs font-medium text-brand-navy shadow-2xs focus:border-brand-blue focus:outline-none"
             >
               {RECORDING_PERIODS.map((p) => (
                 <option key={p} value={p}>
@@ -55,11 +50,7 @@ export default function RecordingsPage() {
         </div>
       </div>
 
-      {notice && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-[#1E3A5F]">
-          {notice}
-        </div>
-      )}
+      <NoticeBanner notice={notice} />
 
       <RecordingsTable
         recordings={filteredRecordings}

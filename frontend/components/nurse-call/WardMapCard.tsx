@@ -1,5 +1,5 @@
 // components/nurse-call/WardMapCard.tsx
-import { BedAlertStatus, WardRoom } from '@/types/careconnect';
+import { BedAlertStatus, WardRoom } from '@/types/nurseCall';
 
 interface WardMapCardProps {
   rooms: WardRoom[];
@@ -22,11 +22,11 @@ export function WardMapCard({ rooms }: WardMapCardProps) {
   return (
     <section className="flex h-72 flex-col rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
       <div className="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-2">
-        <h2 className="text-base font-bold text-[#1E3A5F]">Ward map</h2>
+        <h2 className="text-base font-bold text-brand-navy">Ward map</h2>
 
         <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
           <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#4682B4]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-brand-blue" />
             Normal
           </span>
           <span className="inline-flex items-center gap-1">
@@ -59,7 +59,7 @@ export function WardMapCard({ rooms }: WardMapCardProps) {
                   className="rounded-lg border border-slate-200 bg-white p-2"
                 >
                   <div className="flex items-start justify-between gap-1">
-                    <span className="text-xs font-bold text-[#1E3A5F]">
+                    <span className="text-xs font-bold text-brand-navy">
                       {room.roomNumber}
                     </span>
                     <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-green-500" />

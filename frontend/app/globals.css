@@ -2,6 +2,15 @@
 
 @theme inline {
   --font-sans: var(--font-aileron), Arial, Helvetica, sans-serif;
+
+  --color-brand-navy: #1e3a5f;
+  --color-brand-blue: #4682b4;
+  --color-brand-blue-hover: #3b719f;
+  --color-brand-mint: #9ee0b8;
+  --color-brand-mint-hover: #8ad6a8;
+  --color-alert: #c42b2b;
+  --color-alert-hover: #ae2525;
+  --color-canvas: #f4f7f9;
 }
 
 .sidebar-scroll {

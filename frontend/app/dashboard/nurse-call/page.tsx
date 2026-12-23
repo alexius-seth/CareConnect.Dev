@@ -1,16 +1,12 @@
 // app/dashboard/nurse-call/page.tsx
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   INITIAL_NURSE_REQUESTS,
   INITIAL_WARD_ROOMS,
 } from '@/data/mockNurseCall';
-import {
-  NurseCallRequest,
-  WardName,
-  WardRoom,
-} from '@/types/careconnect';
+import { NurseCallRequest, WardName, WardRoom } from '@/types/nurseCall';
 import { WardTabs } from '@/components/nurse-call/WardTabs';
 import { OpenRequestsCard } from '@/components/nurse-call/OpenRequestsCard';
 import { WardMapCard } from '@/components/nurse-call/WardMapCard';
@@ -24,16 +20,6 @@ export default function NurseCallPage() {
     INITIAL_NURSE_REQUESTS
   );
   const [rooms, setRooms] = useState<WardRoom[]>(INITIAL_WARD_ROOMS);
-
-  // Tick elapsed request timers every second
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setRequests((prev) =>
-        prev.map((r) => ({ ...r, elapsedSeconds: r.elapsedSeconds + 1 }))
-      );
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   const filteredRequests = useMemo(
     () =>
@@ -113,7 +99,7 @@ export default function NurseCallPage() {
       assignedNurse: room.assignedNurse,
       badgeText: 'Escalated L1',
       badgeVariant: 'escalated',
-      elapsedSeconds: 0,
+      startedAt: Date.now(),
       status: 'Open',
     };
 

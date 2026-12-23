@@ -1,5 +1,5 @@
 // components/reports/StackedBarChartCard.tsx
-import { StackedBarPoint } from '@/types/careconnect';
+import { StackedBarPoint } from '@/types/reports';
 
 interface StackedBarChartCardProps {
   title: string;
@@ -22,54 +22,69 @@ export function StackedBarChartCard({
   tertiaryLabel,
   tertiaryColorClass,
 }: StackedBarChartCardProps) {
-  const maxTotal = 16;
+  const highestTotal = Math.max(
+    0,
+    ...data.map((p) => p.primary + p.secondary + (p.tertiary ?? 0))
+  );
+  // At least 16, rounded so the four gridline steps are whole numbers
+  const maxTotal = Math.max(16, Math.ceil(highestTotal / 4) * 4);
+  const ticks = [4, 3, 2, 1, 0].map((step) => (maxTotal / 4) * step);
 
   return (
     <section className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
-      <h2 className="mb-3 text-sm font-bold text-[#1E3A5F]">{title}</h2>
+      <h2 className="mb-3 text-sm font-bold text-brand-navy">{title}</h2>
 
-      <div className="relative h-36 pt-2">
-        {/* Horizontal Gridlines */}
-        {[16, 11, 8, 4, 0].map((tick) => (
-          <div
-            key={tick}
-            className="flex h-[25%] items-start gap-2 text-[9px] text-slate-400"
-          >
-            <span className="w-4 text-right tabular-nums">{tick}</span>
-            <div className="mt-1.5 h-px flex-1 bg-slate-100" />
-          </div>
-        ))}
+      <div className="pt-2">
+        <div className="relative h-28">
+          {/* Horizontal Gridlines */}
+          {ticks.map((tick) => (
+            <div
+              key={tick}
+              className="absolute inset-x-0 flex translate-y-1/2 items-center gap-2 text-[9px] leading-none text-slate-400"
+              style={{ bottom: `${(tick / maxTotal) * 100}%` }}
+            >
+              <span className="w-4 text-right tabular-nums">{tick}</span>
+              <div className="h-px flex-1 bg-slate-100" />
+            </div>
+          ))}
 
-        {/* Bars */}
-        <div className="absolute inset-x-6 top-2 bottom-4 flex items-end justify-between gap-1.5">
-          {data.map((point, idx) => {
-            const pPct = (point.primary / maxTotal) * 100;
-            const sPct = (point.secondary / maxTotal) * 100;
-            return (
-              <div
-                key={idx}
-                className="flex h-full flex-1 flex-col items-center justify-end"
-              >
-                <div className="flex w-full max-w-[14px] flex-col-reverse overflow-hidden rounded-t-sm">
-                  {point.primary > 0 && (
-                    <div
-                      className={primaryColorClass}
-                      style={{ height: `${Math.max(pPct, 4)}px` }}
-                    />
-                  )}
-                  {point.secondary > 0 && (
-                    <div
-                      className={secondaryColorClass}
-                      style={{ height: `${Math.max(sPct, 4)}px` }}
-                    />
-                  )}
+          {/* Bars */}
+          <div className="absolute inset-y-0 right-0 left-6 flex justify-between gap-1.5">
+            {data.map((point, idx) => {
+              const segments = [
+                { value: point.primary, colorClass: primaryColorClass },
+                { value: point.secondary, colorClass: secondaryColorClass },
+                { value: point.tertiary ?? 0, colorClass: tertiaryColorClass },
+              ];
+              return (
+                <div key={idx} className="flex h-full flex-1 justify-center">
+                  <div className="flex h-full w-full max-w-[14px] flex-col-reverse">
+                    {segments.map(
+                      (segment, segmentIdx) =>
+                        segment.value > 0 && (
+                          <div
+                            key={segmentIdx}
+                            className={`shrink-0 last:rounded-t-sm ${segment.colorClass ?? ''}`}
+                            style={{
+                              height: `${(segment.value / maxTotal) * 100}%`,
+                            }}
+                          />
+                        )
+                    )}
+                  </div>
                 </div>
-                <span className="mt-1 h-3 text-[9px] text-slate-400 tabular-nums">
-                  {point.label}
-                </span>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+        </div>
+
+        {/* X-Axis Labels */}
+        <div className="mt-1.5 ml-6 flex justify-between gap-1.5 text-[9px] text-slate-400 tabular-nums">
+          {data.map((point, idx) => (
+            <span key={idx} className="h-3 flex-1 text-center">
+              {point.label}
+            </span>
+          ))}
         </div>
       </div>
 

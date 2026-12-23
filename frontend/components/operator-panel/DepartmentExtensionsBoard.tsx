@@ -3,7 +3,14 @@
 
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Phone } from 'lucide-react';
-import { OperatorDepartmentGroup, PresenceStatus } from '@/types/careconnect';
+import { OperatorDepartmentGroup, PresenceStatus } from '@/types/operatorPanel';
+
+const VISIBLE_COUNT = 3;
+
+// Filtering can shrink a list below the position it was scrolled to
+function clampOffset(offset: number, total: number) {
+  return Math.min(Math.max(0, offset), Math.max(0, total - VISIBLE_COUNT));
+}
 
 interface DepartmentExtensionsBoardProps {
   groups: OperatorDepartmentGroup[];
@@ -15,7 +22,7 @@ function getStatusDot(status: PresenceStatus) {
     case 'Available':
       return 'bg-green-600';
     case 'On a call':
-      return 'bg-[#1E3A5F]';
+      return 'bg-brand-navy';
     case 'Busy':
       return 'bg-red-600';
     case 'DND':
@@ -36,12 +43,9 @@ export function DepartmentExtensionsBoard({
   const [offsets, setOffsets] = useState<Record<string, number>>({});
 
   const handleShift = (deptId: string, delta: number, total: number) => {
-    const visibleCount = 3;
-    const maxOffset = Math.max(0, total - visibleCount);
     setOffsets((prev) => {
-      const current = prev[deptId] ?? 0;
-      const next = Math.min(maxOffset, Math.max(0, current + delta));
-      return { ...prev, [deptId]: next };
+      const current = clampOffset(prev[deptId] ?? 0, total);
+      return { ...prev, [deptId]: clampOffset(current + delta, total) };
     });
   };
 
@@ -53,17 +57,23 @@ export function DepartmentExtensionsBoard({
         </div>
       ) : (
         groups.map((group) => {
-          const offset = offsets[group.id] ?? 0;
-          const visibleCards = group.extensions.slice(offset, offset + 3);
+          const offset = clampOffset(
+            offsets[group.id] ?? 0,
+            group.extensions.length
+          );
+          const visibleCards = group.extensions.slice(
+            offset,
+            offset + VISIBLE_COUNT
+          );
           const canPrev = offset > 0;
-          const canNext = offset + 3 < group.extensions.length;
+          const canNext = offset + VISIBLE_COUNT < group.extensions.length;
 
           return (
             <div key={group.id} className="space-y-2.5">
               {/* Department Header Row */}
               <div className="flex items-center justify-between gap-2">
                 <div className="leading-tight">
-                  <h2 className="text-sm font-bold text-[#1E3A5F] sm:text-base">
+                  <h2 className="text-sm font-bold text-brand-navy sm:text-base">
                     {group.department}
                   </h2>
                   <p className="text-[11px] font-medium text-slate-400">
@@ -79,7 +89,7 @@ export function DepartmentExtensionsBoard({
                       group.ringGroupExt
                     )
                   }
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#9EE0B8] px-3 py-1.5 text-xs font-semibold text-[#1E3A5F] transition hover:bg-[#8AD6A8]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-brand-mint px-3 py-1.5 text-xs font-semibold text-brand-navy transition hover:bg-brand-mint-hover"
                 >
                   <Phone className="h-3.5 w-3.5" />
                   <span>Ring group {group.ringGroupExt}</span>
@@ -104,7 +114,7 @@ export function DepartmentExtensionsBoard({
                       key={`${group.id}-${person.id}`}
                       type="button"
                       onClick={() => onDialExtension(person.name, person.ext)}
-                      className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white px-3 py-2.5 text-left transition hover:border-[#4682B4]/50 hover:bg-slate-50/70"
+                      className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white px-3 py-2.5 text-left transition hover:border-brand-blue/50 hover:bg-slate-50/70"
                     >
                       <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-200/80 text-xs font-bold text-slate-500">
                         <span
@@ -116,7 +126,7 @@ export function DepartmentExtensionsBoard({
                       </div>
 
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-bold text-[#1E3A5F]">
+                        <p className="truncate text-xs font-bold text-brand-navy">
                           {person.name}
                         </p>
                         <p className="mt-0.5 truncate text-[10px] font-medium text-slate-400 tabular-nums">

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   INITIAL_KPIS,
   INITIAL_EMERGENCY_CODES,
@@ -9,7 +9,7 @@ import {
   ON_CALL_NOW,
   TRAFFIC_24H,
 } from '@/data/mockCommandCenter';
-import { EmergencyCode, NurseCallItem } from '@/types/careconnect';
+import { EmergencyCode, NurseCallItem } from '@/types/commandCenter';
 import { KpiStrip } from '@/components/command-center/KpiStrip';
 import { EmergencyCodesCard } from '@/components/command-center/EmergencyCodesCard';
 import { NurseCallsCard } from '@/components/command-center/NurseCallsCard';
@@ -21,52 +21,22 @@ export default function CommandCenterPage() {
   const [codes, setCodes] = useState<EmergencyCode[]>(INITIAL_EMERGENCY_CODES);
   const [nurseCalls, setNurseCalls] = useState<NurseCallItem[]>(INITIAL_NURSE_CALLS);
 
-  // Tick active timers every second
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCodes((prev) =>
-        prev.map((c) => ({ ...c, elapsedSeconds: c.elapsedSeconds + 1 }))
-      );
-      setNurseCalls((prev) =>
-        prev.map((n) =>
-          n.status === 'Active'
-            ? { ...n, elapsedSeconds: n.elapsedSeconds + 1 }
-            : n
-        )
-      );
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
-
   const handleAllClear = (id: string) => {
     setCodes((prev) => prev.filter((c) => c.id !== id));
   };
 
   const handleAcceptCall = (id: string) => {
     setNurseCalls((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, status: 'Accepted' } : n))
+      prev.map((n) =>
+        n.id === id && n.status !== 'Accepted'
+          ? { ...n, status: 'Accepted', acceptedAt: Date.now() }
+          : n
+      )
     );
   };
 
   const handleDoneCall = (id: string) => {
     setNurseCalls((prev) => prev.filter((n) => n.id !== id));
-  };
-
-  const handleCallCodeModal = () => {
-    const newCode: EmergencyCode = {
-      id: `ec-${Date.now()}`,
-      codeName: 'Code Blue',
-      accentColor: 'blue',
-      location: 'Ward 2B · Medical Ward',
-      description: 'Urgent medical response requested',
-      calledBy: 'System Administrator',
-      respondingCount: 1,
-      respondingNames: 'System Administrator',
-      elapsedSeconds: 0,
-      status: 'Responding',
-    };
-    setCodes((prev) => [newCode, ...prev]);
   };
 
   return (
@@ -79,7 +49,6 @@ export default function CommandCenterPage() {
           <EmergencyCodesCard
             codes={codes}
             onAllClear={handleAllClear}
-            onCallCodeClick={handleCallCodeModal}
           />
 
           <NurseCallsCard

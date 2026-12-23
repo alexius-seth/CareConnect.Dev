@@ -2,7 +2,7 @@
 'use client';
 
 import { MessageCircle, Search, UserCircle2 } from 'lucide-react';
-import { InboxChannel, InboxThread } from '@/types/careconnect';
+import { InboxChannel, InboxThread } from '@/types/omnichannel';
 
 interface ConversationListPanelProps {
   threads: InboxThread[];
@@ -33,7 +33,7 @@ export function ConversationListPanel({
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search"
-          className="w-full rounded-lg border border-slate-200 bg-slate-50/70 py-1.5 pr-3 pl-8 text-xs text-[#1E3A5F] placeholder:text-slate-400 focus:border-[#4682B4] focus:bg-white focus:outline-none"
+          className="w-full rounded-lg border border-slate-200 bg-slate-50/70 py-1.5 pr-3 pl-8 text-xs text-brand-navy placeholder:text-slate-400 focus:border-brand-blue focus:bg-white focus:outline-none"
         />
       </div>
 
@@ -48,8 +48,8 @@ export function ConversationListPanel({
               onClick={() => onChannelChange(channel)}
               className={`rounded-md py-1.5 transition ${
                 isActive
-                  ? 'bg-white text-[#1E3A5F] shadow-2xs'
-                  : 'text-slate-500 hover:text-[#1E3A5F]'
+                  ? 'bg-white text-brand-navy shadow-2xs'
+                  : 'text-slate-500 hover:text-brand-navy'
               }`}
             >
               {channel}
@@ -76,11 +76,11 @@ export function ConversationListPanel({
                   isSelected ? 'bg-slate-50' : 'hover:bg-slate-50/60'
                 }`}
               >
-                <UserCircle2 className="h-9 w-9 shrink-0 stroke-[1.3] text-[#1E3A5F]" />
+                <UserCircle2 className="h-9 w-9 shrink-0 stroke-[1.3] text-brand-navy" />
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-2">
-                    <p className="truncate text-xs font-bold text-[#1E3A5F]">
+                    <p className="truncate text-xs font-bold text-brand-navy">
                       {thread.contactName}
                     </p>
                     <span className="shrink-0 text-[10px] text-slate-400">
@@ -95,7 +95,7 @@ export function ConversationListPanel({
                           ? 'text-green-600'
                           : thread.platform === 'messenger'
                           ? 'text-sky-500'
-                          : 'text-[#4682B4]'
+                          : 'text-brand-blue'
                       }`}
                     />
                     <span className="truncate">{thread.lastMessage}</span>
